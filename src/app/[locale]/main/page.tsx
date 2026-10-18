@@ -1,53 +1,14 @@
 "use client";
-import { motion } from "framer-motion";
-import { NeonButton } from "../../../../components/NeonButton";
 import { useLocale } from "next-intl";
-
+import { Link } from "@/i18n/navigation";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ChickenArt } from "../../../../components/ChickenArt";
+import { Crew } from "../../../../components/Crew";
+import { GameShowcase } from "../../../../components/GameShowcase";
 export default function Home() {
-  const locale = useLocale();
-
-  return (
-    <div className="relative flex flex-col items-center justify-center h-[100vh] text-center overflow-hidden">
-      {/* 🎥 배경 비디오 */}
-      <video
-        className="absolute top-0 left-0 w-full h-full object-cover brightness-[0.3] z-0"
-        src="/videos/intro-bg.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
-
-      {/* 🔮 콘텐츠 */}
-      <div className="relative z-10 flex flex-col items-center">
-        <motion.h1
-          className="text-4xl md:text-6xl font-press text-primary drop-shadow-[0_0_10px_#5B21B6] animate-neonPulse animate-glitch"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-        >
-          BAWKY STUDIO
-        </motion.h1>
-
-        <motion.p
-          className="mt-6 text-lg text-gray-300"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          We make games
-        </motion.p>
-
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
-          <NeonButton label="About Us" href="/about" locale={locale} />
-          <NeonButton label="Games" href="/games" locale={locale} />
-          <NeonButton label="Softwares" href="/programs" locale={locale} />
-          <NeonButton label="Events" href="/events" locale={locale} />
-        </div>
-      </div>
-
-      {/* 🎬 어두운 오버레이 (영상 위 가독성 향상용) */}
-      <div className="absolute inset-0 bg-black/40 z-5 pointer-events-none" />
-    </div>
-  );
+ const ko=useLocale()==='ko';
+ return <div className="cw-home"><section className="cw-hero"><div className="cw-hero-copy"><span className="cw-eyebrow"><span className="cw-status-dot"/> INDEPENDENT GAME STUDIO</span><h1>SMALL TEAM.<br/>BIG <span className="cw-gust">GUST<svg viewBox="0 0 350 18" aria-hidden="true"><path d="M4 12Q150-2 345 8M40 17Q200 7 316 15"/></svg></span><span className="cw-red">!</span></h1><p>{ko?<>조금 엉뚱하고, 잔뜩 살아 있는.<br/>우리는 오래 기억될 게임을 만듭니다.</>:<>A little strange. A whole lot of character.<br/>We make games that stick with you.</>}</p><div className="cw-hero-actions"><Link className="cw-button" href="/games">{ko?'게임 둘러보기':'EXPLORE OUR GAMES'} <ArrowUpRight size={21}/></Link><a href="#crew" className="cw-text-link">{ko?'우리는 누구?':'MEET THE CREW'} ↗</a></div><span className="cw-hero-note">A LITTLE WIND. A LOT OF CHARACTER.</span></div><div className="cw-hero-art"><div className="cw-art-disc"/><span className="cw-art-label">CAUTION: FRESH IDEAS AHEAD</span><ChickenArt/><span className="cw-art-sticker">100%<br/><small>INDIE SPIRIT</small></span><span className="cw-art-caption">FIG. 01 — CHICKEN, WITH A CHANCE OF WIND.</span></div><a href="#games" className="cw-scroll">SCROLL FOR THE GOOD STUFF <ArrowDown size={15}/></a></section><div className="cw-ticker"><div>GAMES WITH CHARACTER <span>✳</span> A LITTLE BIT OF CHAOS <span>✳</span> CHICKEN WIND <span>✳</span> GAMES WITH CHARACTER <span>✳</span> A LITTLE BIT OF CHAOS</div></div>
+ <section className="cw-games" id="games"><div className="cw-section-top"><div><span className="cw-eyebrow">STRAIGHT FROM THE COOP</span><h2>OUR GAMES<span>.</span></h2></div><Link href="/games" className="cw-text-link">{ko?'모든 게임 보기':'ALL GAMES'} <ArrowUpRight size={18}/></Link></div><GameShowcase/></section>
+ <section className="cw-manifesto"><span className="cw-eyebrow">A NOTE FROM THE STUDIO</span><h2>{ko?<>작은 팀.<br/>상상력은 <span>자유롭게.</span></>:<>SMALL FLOCK.<br/><span>WILD IMAGINATION.</span></>}</h2><p>{ko?'과장된 표정, 예상 밖의 전개, 손끝에 남는 재미. 카툰의 자유로운 에너지를 우리만의 게임으로 옮깁니다.':'Expressive characters. Unexpected turns. Play that stays with you. We bring the freewheeling energy of cartoons into our games.'}</p><Link href="/about" className="cw-text-link">{ko?'CHICKEN WIND 이야기':'OUR STORY'} <ArrowUpRight size={18}/></Link><span className="cw-manifesto-star" aria-hidden="true">✳</span></section><Crew/>
+ <section className="cw-extras"><span className="cw-eyebrow">OUTSIDE THE GAME</span><h2>{ko?'딴짓도 진지하게.':'SIDE QUESTS WELCOME.'}</h2><div><Link href="/programs">{ko?'도구와 실험':'TOOLS & EXPERIMENTS'} <ArrowUpRight/></Link><Link href="/events">{ko?'커뮤니티 이벤트':'COMMUNITY EVENTS'} <ArrowUpRight/></Link></div></section><section className="cw-contact"><div><span className="cw-eyebrow">FOLLOW THE WIND</span><h2>{ko?'다음 소동도 함께해요.':'MORE CHAOS TO COME.'}</h2><p>{ko?'만들고, 실험하고, 가끔은 삐끗하는 우리의 이야기.':'Games, experiments, and occasional happy accidents.'}</p></div><a href="https://www.youtube.com/@DevBawky" target="_blank" rel="noopener noreferrer" className="cw-button cw-button-cream">YOUTUBE <ArrowUpRight/></a></section></div>;
 }

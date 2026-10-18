@@ -24,7 +24,7 @@
     },
     "events": {
       "title": "COMMUNITY EVENTS",
-      "intro": "Bawky Studio가 주최하는 참여형 실험 이벤트를 확인해보세요.<br>데이터와 게임이 만나는 순간, 당신의 선택이 통계가 됩니다.",
+      "intro": "CHICKEN WIND가 주최하는 참여형 실험 이벤트를 확인해보세요.<br>데이터와 게임이 만나는 순간, 당신의 선택이 통계가 됩니다.",
       "back": "← 홈으로 돌아가기",
       "cards": {
         "avg-number": {
@@ -51,7 +51,7 @@
       },
       "avg-number": {
         "title": "Guess the Average",
-        "description": "입력된 숫자들의 평균에 가장 가까운 사람,<br>그리고 중복되지 않은 수 중 가장 작은 값을 입력한 사람이<br>Bawky Studio 공식 기록에 등재됩니다.",
+        "description": "입력된 숫자들의 평균에 가장 가까운 사람,<br>그리고 중복되지 않은 수 중 가장 작은 값을 입력한 사람이<br>CHICKEN WIND 공식 기록에 등재됩니다.",
         "timer": {
           "label": "이벤트 종료까지 남은 시간",
           "ended": "이벤트가 종료되었습니다."
@@ -91,7 +91,7 @@
     "about": {
       "heroTitle": "ABOUT US",
       "intro": {
-        "text": "<strong>Bawky Studio</strong>는 작은 팀이지만 <strong>뾰족한 재미가 있는</strong> 게임을 만듭니다.<br> 우리는 <accent>유머</accent>와 <accent>개성</accent>이 중요하다고 느끼는 팀입니다."
+        "text": "<strong>CHICKEN WIND</strong>는 작은 팀이지만 <strong>뾰족한 재미가 있는</strong> 게임을 만듭니다.<br> 우리는 <accent>유머</accent>와 <accent>개성</accent>이 중요하다고 느끼는 팀입니다."
       },
       "philosophy": {
         "title": "⚡ 철학",

@@ -14,7 +14,7 @@
       "projects": {
         "betdown_duel": {
           "title": "BETDOWN: DUEL & BET",
-          "description": "A Western-style micro battle + betting hybrid. Bawky Studio’s main project."
+          "description": "A Western-style micro battle + betting hybrid. CHICKEN WIND’s main project."
         },
         "quickdraw": {
           "title": "BETDOWN: QUICKDRAW",
@@ -24,7 +24,7 @@
     },
     "events": {
       "title": "COMMUNITY EVENTS",
-      "intro": "Check out Bawky Studio's interactive experimental events!<br>Where data meets play and your choices become statistics.",
+      "intro": "Check out CHICKEN WIND's interactive experimental events!<br>Where data meets play and your choices become statistics.",
       "back": "← Back to Main",
       "cards": {
         "avg-number": {
@@ -51,7 +51,7 @@
       },
       "avg-number": {
       "title": "Guess the Average",
-      "description": "The participant whose number is closest to the overall average,<br>and the one who chose the smallest unique number<br>will be officially recorded in the Bawky Studio archives.",
+      "description": "The participant whose number is closest to the overall average,<br>and the one who chose the smallest unique number<br>will be officially recorded in the CHICKEN WIND archives.",
       "timer": {
         "label": "Time remaining until event ends",
         "ended": "The event has ended."
@@ -91,7 +91,7 @@
     "about": {
       "heroTitle": "ABOUT US",
       "intro": {
-        "text": "<strong>Bawky Studio</strong> is a small team with a big love for making games that hit differently. We believe that <accent>humor</accent> and <accent>personality</accent> are what make a game truly shine."
+        "text": "<strong>CHICKEN WIND</strong> is a small team with a big love for making games that hit differently. We believe that <accent>humor</accent> and <accent>personality</accent> are what make a game truly shine."
       },
       "philosophy": {
         "title": "⚡ Philosophy",

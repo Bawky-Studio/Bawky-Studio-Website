@@ -1,0 +1,6 @@
+Mode: built-in image_gen. Use case: background-extraction.
+Output files: public/images/team-bawky-transparent.png, public/images/team-triceps-transparent.png, public/images/team-ika-transparent.png
+
+Shared prompt for each source avatar: Remove ONLY the light white/cream/gray background outside the character, replacing it with true alpha transparency. Preserve the original character exactly: identical pose, expression, silhouette, colors, black outlines, texture, clothing, and framing; do not redesign or redraw. Keep white details inside the character opaque (eyes, horns, etc). Remove any isolated background sparkle outside the character. Clean antialiased edges without a white halo. Output one transparent PNG of this same character only.
+
+Subjects: Bawky - red chicken head in green shirt, side-looking face. Chicken_Triceps - muscular rooster wearing a purple vest and green shorts. ika - friendly brown bull, including cream horns and white eyes.

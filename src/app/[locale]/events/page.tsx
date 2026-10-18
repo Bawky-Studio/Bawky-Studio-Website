@@ -1,14 +1,12 @@
 "use client";
-import { motion } from "framer-motion";
+
+import { ArrowLeft, ArrowUpRight, BellRing } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 
-// 🎯 타입 정의
 type EventStatus = "active" | "closed" | "upcoming";
-
 interface EventItem {
-  key: string;
   title: string;
   desc: string;
   image: string;
@@ -16,136 +14,62 @@ interface EventItem {
   link: string;
 }
 
-// 🎨 상태 색상 맵핑
-const statusColor: Record<EventStatus, string> = {
-  active: "text-[#00FFFF] border-[#00FFFF]/40 bg-[#00FFFF]/10",
-  closed: "text-gray-400 border-gray-600 bg-gray-800/40",
-  upcoming: "text-yellow-400 border-yellow-500/40 bg-yellow-500/10",
-};
-
-export default function LeaderboardEvents() {
+export default function EventsPage() {
   const t = useTranslations("events");
-  const locale = useLocale();
-
-  const rawCards = t.raw("cards") as Record<string, Omit<EventItem, "key">>;
-  const events: EventItem[] = Object.entries(rawCards).map(([key, value]) => ({
-    key,
-    ...value,
-  }));
-
+  const ko = useLocale() === "ko";
+  const events = Object.entries(t.raw("cards") as Record<string, EventItem>);
+  const statusLabels: Record<EventStatus, string> = {
+    active: ko ? "진행 중" : "NOW PLAYING",
+    closed: ko ? "종료" : "CLOSED",
+    upcoming: ko ? "준비 중" : "COMING SOON",
+  };
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center py-24 px-6">
-      {/* 🏁 Hero Section */}
-      <motion.h1
-        className="text-5xl md:text-6xl font-press text-accent drop-shadow-[0_0_15px_#FBBF24] mb-6 animate-neonPulse text-center"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        {t("title")}
-      </motion.h1>
+    <div className="cw-events">
+      <section className="cw-events-intro" data-cw-reveal>
+        <div>
+          <span className="cw-eyebrow">THE COMMUNITY NOTICEBOARD</span>
+          <h1>LET’S MAKE<br/><span>SOME NOISE!</span></h1>
+          <p>{ko ? <>함께 놀면 더 재밌으니까.<br/>CHICKEN WIND의 실험과 소동에 함께하세요.</> : <>Good games. Better company.<br/>Join the experiments and a little friendly chaos.</>}</p>
+          <a href="#event-board" className="cw-text-link">{ko ? "이벤트 둘러보기" : "EXPLORE EVENTS"}<ArrowUpRight size={20}/></a>
+        </div>
+        <div className="cw-event-doodle" aria-hidden="true">
+          <span className="cw-doodle-spark">✳</span>
+          <div className="cw-doodle-ticket"><span>CHICKEN WIND</span><strong>YOU’RE<br/>INVITED!</strong><span>BRING YOUR CURIOSITY ↗</span></div>
+          <span className="cw-doodle-stamp">LET’S<br/>PLAY.</span>
+        </div>
+      </section>
 
-      <motion.p
-        className="text-gray-300 font-outfit text-center max-w-2xl mb-16"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        dangerouslySetInnerHTML={{ __html: t.raw("intro") }}
-      />
-
-      {/* 🧩 이벤트 카드 리스트 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl w-full">
-        {events.map((ev, index) => (
-          <motion.div
-            key={ev.key}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            whileHover={{
-              scale: 1.03,
-              transition: { duration: 0.15, ease: "easeOut" },
-            }}
-            className="relative bg-[#0F172A]/80 border border-[#5B21B6]/40 rounded-2xl overflow-hidden shadow-neon hover:shadow-accent/30 w-full max-w-md group"
-          >
-            {/* 썸네일 */}
-            <motion.div
-              className="w-full h-56 overflow-hidden"
-              whileHover={{ opacity: 0.85 }}
-              transition={{ duration: 0.15 }}
-            >
-              <Image
-                src={ev.image}
-                alt={ev.title}
-                width={600}
-                height={400}
-                className="object-cover w-full h-full"
-              />
-            </motion.div>
-
-            {/* 내용 */}
-            <div className="p-6 h-[260px] flex flex-col justify-between">
-              <div className="flex flex-col gap-2">
-                <h3
-                  className="font-press text-accent"
-                  style={{
-                    fontSize: "clamp(1.25rem, 2.5vw, 1rem)", // 제목 자동 크기 조정
-                  }}
-                >
-                  {ev.title}
-                </h3>
-
-                <p
-                  className="text-gray-300 font-outfit leading-relaxed"
-                  style={{
-                    fontSize: "clamp(0.8rem, 1.6vw, .1rem)", // 설명 자동 크기 조정
-                  }}
-                  dangerouslySetInnerHTML={{ __html: ev.desc }}
-                />
+      <section className="cw-event-board" id="event-board" aria-labelledby="event-board-title">
+        <div className="cw-section-top" data-cw-reveal>
+          <div><span className="cw-eyebrow">PINNED FROM THE COOP</span><h2 id="event-board-title">COMMUNITY EVENTS<span>.</span></h2></div>
+          <span className="cw-event-board-note">{ko ? "작은 실험부터, 다음 소동까지." : "SMALL EXPERIMENTS. SHARED STORIES."}</span>
+        </div>
+        <div className="cw-event-grid">
+          {events.map(([key, event], index) => (
+            <article key={key} className={`cw-event-card cw-event-card-${index}`} data-cw-reveal data-motion-delay={index * 70}>
+              <div className="cw-event-art">
+                <Image src={event.image} alt={event.title} width={1024} height={1024} sizes="(max-width: 700px) 88vw, (max-width: 1100px) 44vw, 30vw"/>
+                <span className="cw-event-issue">EVENT / 0{index + 1}</span>
               </div>
-
-              <div className="flex flex-col gap-3">
-                <span
-                  className={`inline-block w-fit px-4 py-1 text-xs font-bold uppercase rounded-full border ${
-                    statusColor[ev.status]
-                  }`}
-                >
-                  {ev.status === "active"
-                    ? "ACTIVE"
-                    : ev.status === "closed"
-                    ? "CLOSED"
-                    : "COMING SOON"}
-                </span>
-                <div className="h-[42px] flex items-center">
-                  {ev.status !== "upcoming" ? (
-                    <Link
-                      href={ev.link}
-                      locale={locale}
-                      className="block w-full text-center px-4 py-2 border border-accent/40 text-accent font-semibold rounded-lg hover:text-yellow-300 hover:border-yellow-300 hover:bg-[#FBBF24]/10 transition-all duration-200"
-                    >
-                      View Event
-                    </Link>
-                  ) : (
-                    <div className="opacity-0 select-none w-full">View Event</div>
-                  )}
+              <div className="cw-event-card-body">
+                <span className={`cw-event-status cw-event-status-${event.status}`}><span/>{statusLabels[event.status]}</span>
+                <h3>{event.title}</h3>
+                <div className="cw-event-description" dangerouslySetInnerHTML={{ __html: event.desc }}/>
+                <div className="cw-event-card-footer">
+                  {event.status === "upcoming" ? <span className="cw-event-soon"><BellRing size={17}/>{ko ? "다음 소식을 기다려주세요" : "STAY TUNED"}</span> : <Link href={event.link} className="cw-event-link">{event.status === "closed" ? (ko ? "이벤트 기록 보기" : "VIEW EVENT RECORD") : (ko ? "이벤트 보러 가기" : "VIEW EVENT")}<ArrowUpRight size={21}/></Link>}
                 </div>
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          </motion.div>
-        ))}
-      </div>
-
-      {/* ⬅ 뒤로가기 */}
-      <div className="mt-16">
-        <Link
-          href={`/`}
-          className="block w-full text-center px-4 py-2 bg-secondary text-white font-semibold rounded-lg hover:bg-accent hover:text-yellow-300 transition-all duration-200"
-        >
-          {t("back")}
-        </Link>
-      </div>
+      <section className="cw-event-follow" data-cw-reveal>
+        <div><span className="cw-eyebrow">DON’T MISS THE NEXT GUST</span><h2>{ko ? "다음 소식도 함께해요." : "MORE CHAOS TO COME."}</h2><p>{ko ? "새로운 이벤트와 만드는 이야기는 유튜브에서 전합니다." : "Follow our YouTube for new events and stories from the studio."}</p></div>
+        <a href="https://www.youtube.com/@DevBawky" target="_blank" rel="noopener noreferrer" className="cw-button cw-button-cream">YOUTUBE<ArrowUpRight size={21}/></a>
+      </section>
+      <div className="cw-events-back"><Link href="/main" className="cw-text-link"><ArrowLeft size={18}/>{ko ? "메인으로 돌아가기" : "BACK TO THE COOP"}</Link></div>
     </div>
   );
 }
