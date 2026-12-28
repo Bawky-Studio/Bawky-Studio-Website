@@ -42,11 +42,44 @@
   "games": {
     "keyArtAlt": "A red-haired gunslinger seen from behind, revolver drawn, in a Western town at sunset",
     "team": "Made by",
+    "fun": "What makes it fun",
     "items": {
       "loaded": {
         "headline": "A bullet-building roguelike set in the Old West",
         "description": "A bullet-building roguelike set in the Old West.",
         "about": "Load a revolver one bullet at a time, pull the trigger, and they fire in the order you loaded them. Swap the order and the enemy who survived last time goes down.",
+        "facts": [
+          {
+            "title": "Genre",
+            "text": "Turn-based, bullet-building roguelike"
+          },
+          {
+            "title": "Setting",
+            "text": "The Old West"
+          },
+          {
+            "title": "Bullets",
+            "text": "71, in four tiers from Common to Legendary"
+          },
+          {
+            "title": "Made by",
+            "text": "Bawky, Chicken_Triceps"
+          }
+        ],
+        "fun": [
+          {
+            "title": "Change the order, change the result",
+            "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
+          },
+          {
+            "title": "One more bullet, or fire now?",
+            "text": "Every bullet you load gives the enemies a turn. Hold your nerve, fill all six chambers, and they all fire in a single turn."
+          },
+          {
+            "title": "Knock their attacks back",
+            "text": "On the enemies’ turn, time your parry. Even a falling bomb goes back to where it was thrown from."
+          }
+        ],
         "clips": {
           "harvest": {
             "title": "Harvest",

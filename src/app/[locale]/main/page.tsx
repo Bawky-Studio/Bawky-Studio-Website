@@ -4,11 +4,10 @@ import { Link } from "@/i18n/navigation";
 import { getPosts } from "@/lib/devlog";
 import { crew } from "../../../../components/Crew";
 import { DevlogLatest } from "../../../../components/DevlogList";
-import { GameClips } from "../../../../components/GameClips";
+import { GameInfo } from "../../../../components/GameInfo";
 import { GameShowcase } from "../../../../components/GameShowcase";
 import { Gust, GustLine } from "../../../../components/Gust";
 import { YOUTUBE_URL } from "../../../../components/links";
-import { games } from "../games/_data/gameData";
 
 export default function Home() {
   const t = useTranslations("home");
@@ -29,7 +28,7 @@ export default function Home() {
       </Gust>
 
       <GameShowcase linkLabel={t("loadedLink")}>
-        <GameClips slug="loaded" clips={games.loaded.clips!.slice(0, 3)} />
+        <GameInfo slug="loaded" />
       </GameShowcase>
 
       <DevlogLatest posts={getPosts()} />
