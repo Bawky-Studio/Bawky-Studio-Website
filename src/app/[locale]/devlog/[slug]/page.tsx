@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { canWrite, getPost, getPosts } from "@/lib/devlog";
-import { excerpt, firstImage, posterOf } from "@/lib/devlogText";
-import { grounds, projects } from "@/lib/devlogTypes";
+import { excerpt, firstImage, posterOf, postLang } from "@/lib/devlogText";
+import { projects } from "@/lib/devlogTypes";
 import { crew } from "../../../../../components/Crew";
 import { DevlogMeta } from "../../../../../components/DevlogMeta";
 import { Markdown, headings } from "../../../../../components/Markdown";
@@ -30,7 +30,8 @@ export default async function DevlogPostPage({ params }: Props) {
   if (!post) notFound();
   const t = await getTranslations("devlog");
   // Posts are written in one language and shown on both the Korean and English site.
-  const lang = /[가-힣]/.test(post.title + post.body) ? "ko" : "en";
+  const lang = postLang(post);
+  const koreanOnly = lang === "ko" && (await getLocale()) === "en";
   const writer = crew.find(({ name }) => name === post.author);
   const contents = headings(post.body);
   const siblings = getPosts(post.project);
@@ -41,12 +42,13 @@ export default async function DevlogPostPage({ params }: Props) {
   ];
 
   return (
-    <article className={`${grounds[post.project]} post`}>
+    <article className="on-green post">
       <header className="post-top">
         <div>
           <Link href={`/devlog?project=${post.project}`}>{t("projectTitle", { project: projects[post.project] ?? t("etc") })}</Link>
           <h1 lang={lang}>{post.title}</h1>
           <DevlogMeta post={post} />
+          {koreanOnly && <p className="post-note">{t("koreanOnly")}</p>}
         </div>
         {writer && <Image className={`post-writer writer-${writer.key}`} src={writer.image} alt="" width={writer.size[0]} height={writer.size[1]} sizes="260px" priority />}
       </header>

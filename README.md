@@ -21,16 +21,15 @@ Bawky Studio는 아늑한 서사형 경험을 만드는 소규모 인디 팀입�
 ## 프로젝트 구조
 ```
 ├─ components/         // Shared UI: Navbar, Footer, CTA button
-├─ messages/           // Copy blocks consumed by next-intl
 ├─ public/             // Artwork, gameplay captures, videos
 ├─ src/app/            // App Router pages & layouts (per-locale)
 │  ├─ [locale]/main    // Landing experience
-│  ├─ [locale]/games   // Portfolio grid + individual game slugs
-│  ├─ [locale]/events  // Interactive event pages + form routes
-│  └─ [locale]/team    // Studio roster spotlight
-├─ src/locales/        // Locale dictionaries
+│  ├─ [locale]/games   // Game pages
+│  ├─ [locale]/devlog  // Devlog list, posts and local editor
+│  ├─ [locale]/events  // Past and upcoming events
+│  └─ [locale]/about   // Team
+├─ src/locales/        // All page text, in Korean and English
 ├─ src/i18n/           // Routing + request helpers
-└─ scripts/            // Deploy hooks (e.g., CodeDeploy post-step)
 ```
 
 ## 개발로그 쓰기

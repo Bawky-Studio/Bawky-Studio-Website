@@ -5,8 +5,8 @@
 
 @font-face {
   font-family: "KOTRA HOPE";
-  src: url("/fonts/KOTRA-HOPE.woff") format("woff"),
-       url("/fonts/KOTRA-HOPE.ttf") format("truetype");
+  src: url("/fonts/KOTRA-HOPE.woff2") format("woff2"),
+       url("/fonts/KOTRA-HOPE.woff") format("woff");
   font-weight: 400;
   font-display: swap;
 }
@@ -30,8 +30,8 @@
   --text: var(--font-body), "Malgun Gothic", sans-serif;
 }
 body:has(.on-ink), .showcase { --ground: var(--ink); --text-color: #fff; --button: var(--yellow); --button-text: var(--ink); }
-body:has(.on-tool), .home-tool { --ground: var(--tool); --text-color: #fff; --button: var(--yellow); --button-text: var(--ink); }
-body:has(.on-orange), .home-event { --ground: var(--orange); --text-color: var(--ink); --button: var(--ink); --button-text: #fff; }
+body:has(.on-tool) { --ground: var(--tool); --text-color: #fff; --button: var(--yellow); --button-text: var(--ink); }
+body:has(.on-orange) { --ground: var(--orange); --text-color: var(--ink); --button: var(--ink); --button-text: #fff; }
 
 html { scroll-padding-top: 76px; }
 body {
@@ -116,16 +116,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 @keyframes open-up { from { clip-path: inset(10% 14% 0 14%); transform: scale(1.12); } to { clip-path: inset(0); transform: none; } }
 @keyframes blow { to { transform: rotate(-110deg); } }
 
-/* Home: Kalivra and event */
-.home-tool { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: 48px; padding: 72px var(--gutter); background: var(--ground); color: var(--text-color); border-top: 1px solid #45484e; }
-.home-tool p { max-width: 24em; margin: 14px 0 22px; }
-.home-tool img { width: 100%; height: auto; }
-.home-event { padding: 60px var(--gutter); background: var(--ground); color: var(--text-color); }
-.home-event div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
-.home-event div p { max-width: 34em; }
+/* Gameplay loops */
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; padding: 0 var(--gutter); }
+.showcase .clips { padding-bottom: 72px; }
+.clips video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.clips h3 { margin-top: 14px; font-size: 26px; }
+.clips p { margin-top: 4px; }
+
 .home-youtube { padding: 30px var(--gutter); font-size: 17px; }
 
 .giant-number { margin: 0 -.03em; font: clamp(76px, 13vw, 176px)/1.05 var(--hand); letter-spacing: -.02em; white-space: nowrap; }
+
+/* 404 */
+.not-found { padding: 48px var(--gutter) 96px; }
+.not-found h1 { font-size: clamp(34px, 4.2vw, 58px); }
+.not-found .button { margin-top: 24px; }
 
 /* Shared by inner pages */
 .page-title { padding: 28px var(--gutter) 32px; font-size: clamp(44px, 6vw, 84px); line-height: 1.05; }
@@ -150,14 +155,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 /* Game detail */
 .game { padding-bottom: 72px; }
 .game-art { display: block; width: calc(100% - 2 * var(--gutter)); height: auto; margin: 0 var(--gutter); }
-.game-body { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 40px; padding: 32px var(--gutter) 0; }
-.game-body h1 { max-width: 11em; font-size: clamp(34px, 4.2vw, 58px); }
+.game-body { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 20px 40px; padding: 32px var(--gutter) 48px; }
+.game-body h1 { grid-row: span 2; max-width: 11em; font-size: clamp(34px, 4.2vw, 58px); }
 .game-body .button { justify-self: start; }
 .game dt { opacity: .7; font-size: 14px; }
 .game dd { margin-bottom: 12px; }
 .game-shot, .game .video { width: calc(100% - 2 * var(--gutter)); margin: 32px var(--gutter) 0; }
 .game-shot { height: auto; }
-.game .back { margin-left: var(--gutter); }
+.game-about { max-width: 34em; font-size: 17px; }
 
 /* Events */
 .event { padding: 0 var(--gutter) 56px; }
@@ -227,11 +232,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
   .on-yellow .showcase { padding-top: 0; }
   .showcase-text { padding-bottom: 44px; }
   .showcase-text { flex-direction: column; align-items: start; }
-  .home-tool, .crew, .game-body, .event-body, .event-lead, .winners, .tool-intro, .tool-features, .feature-graph, .tool-more { grid-template-columns: 1fr; }
-  .home-tool { gap: 28px; padding-top: 44px; padding-bottom: 44px; }
-  .home-event { padding-top: 40px; padding-bottom: 44px; }
+  .crew, .game-body, .event-body, .event-lead, .winners, .tool-intro, .tool-features, .feature-graph, .tool-more { grid-template-columns: 1fr; }
   .giant-number { font-size: 21vw; }
-  .home-event .button { margin-top: 4px; }
+  .clips { grid-template-columns: 1fr; gap: 28px; }
+  .game-body h1 { grid-row: auto; }
   .crew li, .crew li + li { min-height: 0; padding: 26px var(--gutter) 0; }
   .crew img { height: min(58vw, 320px); }
   .crew-triceps img { margin-bottom: -2.8vw; }

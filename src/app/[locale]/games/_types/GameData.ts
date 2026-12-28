@@ -3,7 +3,9 @@ export interface GameData {
   title: string;
   image: string;
   team: string[];
-  /** Real gameplay captures, shown below the key art. */
+  /** Short gameplay loops. Each has a caption under games.items.<slug>.clips.<key>. */
+  clips?: { key: string; src: string }[];
+  /** Real gameplay captures, shown below the loops. */
   screenshots?: string[];
   /** YouTube embed URL. */
   trailerUrl?: string;

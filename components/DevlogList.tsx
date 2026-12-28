@@ -23,7 +23,7 @@ export function DevlogList({ posts }: { posts: Post[] }) {
   );
 }
 
-/** Latest posts, shown on the games page and under each game. */
+/** Latest posts, shown on the homepage and under each game. */
 export function DevlogLatest({ posts }: { posts: Post[] }) {
   const t = useTranslations("devlog");
   return (

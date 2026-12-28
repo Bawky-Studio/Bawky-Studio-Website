@@ -11,7 +11,7 @@ export default function GamePage({ params }: { params: Promise<{ slug: string }>
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && window.confirm("게임을 종료하고 메인으로 돌아가시겠습니까?")) router.push("/ko/games");
+      if (e.key === "Escape" && window.confirm("게임을 종료하고 메인으로 돌아가시겠습니까?")) router.push("/ko/main");
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -27,7 +27,7 @@ export default function GamePage({ params }: { params: Promise<{ slug: string }>
           <div className="page">
             <h1>BETDOWN: QUICKDRAW</h1>
             <p className="page-lead">지금은 이 게임을 플레이할 수 없습니다.</p>
-            <Link href="/ko/games">게임 목록</Link>
+            <Link href="/ko/main">CHICKEN WIND 홈</Link>
           </div>
         }
       />

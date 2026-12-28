@@ -1,5 +1,8 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { pageMeta } from "@/lib/site";
 
 const repo = "https://github.com/DevBawky/Kalivra";
 const release = `${repo}/releases/download/v1.0.1`;
@@ -9,6 +12,11 @@ const features = [
   { key: "effects", width: 317, height: 562 },
   { key: "log", width: 476, height: 49 },
 ] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("tools");
+  return pageMeta(t("title"), t("lead"), "/images/programs/kalivra-screenshot.png");
+}
 
 export default function ProgramsPage() {
   const t = useTranslations("tools");

@@ -3,15 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { YOUTUBE_URL } from "./links";
 
 const pages = [
-  { href: "/games", key: "games" },
+  { href: "/games/loaded", key: "loaded" },
   { href: "/devlog", key: "devlog" },
   { href: "/about", key: "team" },
   { href: "/programs", key: "tools" },
-  { href: "/events", key: "events" },
 ] as const;
 
 export function Navbar() {
@@ -19,7 +18,17 @@ export function Navbar() {
   const locale = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const otherLocale = locale === "ko" ? "en" : "ko";
   const close = () => setOpen(false);
+
+  /** Keeps the ?project= filter, which the plain link would drop. */
+  const switchLanguage = (event: React.MouseEvent) => {
+    close();
+    if (!window.location.search || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    router.push(pathname + window.location.search, { locale: otherLocale });
+  };
 
   return (
     <header className="site-header">
@@ -37,7 +46,7 @@ export function Navbar() {
           </Link>
         ))}
         <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtube")}</a>
-        <Link href={pathname} locale={locale === "ko" ? "en" : "ko"} onClick={close} className="language">
+        <Link href={pathname} locale={otherLocale} onClick={switchLanguage} className="language">
           {t("language")}
         </Link>
       </nav>

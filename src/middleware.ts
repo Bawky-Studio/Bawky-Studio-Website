@@ -27,8 +27,8 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
   // Locale-prefixed pages go through next-intl so server components get the right language.
-  // Other paths (images, /games/<slug> browser games) are left alone.
-  if (/^\/(ko|en)\//.test(url)) return intlMiddleware(request);
+  // Files and /games/<slug> browser games are left alone; any other address gets a language added.
+  if (!url.startsWith("/games/") && !url.includes(".")) return intlMiddleware(request);
 }
 
 export const config = {

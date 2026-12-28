@@ -6,7 +6,7 @@
   "nav": {
     "menu": "메뉴",
     "home": "CHICKEN WIND 홈",
-    "games": "게임",
+    "loaded": "LOADED",
     "team": "팀",
     "devlog": "개발로그",
     "tools": "툴",
@@ -20,21 +20,14 @@
       "게임을 만듭니다"
     ],
     "intro": "CHICKEN WIND는 Bawky와 Chicken_Triceps, 둘이서 하는 인디 게임 스튜디오입니다.",
-    "loadedLink": "LOADED 자세히 보기",
-    "toolTitle": "밸런스 툴도 만들었습니다",
-    "toolText": "Kalivra는 캐릭터 스탯을 바꾸면 레벨별 전투력이 어떻게 달라지는지 그래프로 보여주는 프로그램입니다. 무료이고 소스도 공개되어 있습니다.",
-    "toolLink": "Kalivra 보기",
-    "eventTitle": "다들 숫자를 얼마나 크게 썼을까?",
-    "eventText": "유튜브 채널에서 1부터 100,000까지 숫자를 하나씩 받았습니다.",
-    "eventLink": "우승자 보기",
-    "youtube": "개발 이야기는 유튜브에 올립니다.",
-    "youtubeLink": "DevBawky 채널",
-    "eventAverage": "평균",
     "teamLink": "어떤 닭들인지 보기",
-    "eventAverageNote": "이 숫자가 전체 평균입니다."
+    "loadedLink": "LOADED 자세히 보기",
+    "youtube": "개발 영상은 유튜브에 올립니다.",
+    "youtubeLink": "DevBawky 채널"
   },
   "team": {
     "title": "만드는 닭들",
+    "description": "CHICKEN WIND를 만드는 Bawky와 Chicken_Triceps를 소개합니다.",
     "members": {
       "bawky": {
         "role": "기획, 프로그래밍",
@@ -47,17 +40,39 @@
     }
   },
   "games": {
-    "title": "게임",
     "keyArtAlt": "해 질 녘 서부 마을에 총을 들고 서 있는 붉은 머리 총잡이의 뒷모습",
-    "more": "자세히 보기",
-    "genre": "장르",
     "team": "만든 사람",
-    "back": "게임 목록",
     "items": {
       "loaded": {
-        "genre": "불릿 빌딩 로그라이크",
+        "headline": "서부를 배경으로 한 불릿 빌딩 로그라이크",
         "description": "서부를 배경으로 한 불릿 빌딩 로그라이크입니다.",
-        "headline": "서부를 배경으로 한 불릿 빌딩 로그라이크"
+        "about": "리볼버에 탄환을 한 발씩 넣고, 방아쇠를 당겨 장전한 순서대로 쏩니다. 같은 탄환이라도 순서를 바꾸면 살아남던 적이 쓰러집니다.",
+        "clips": {
+          "harvest": {
+            "title": "수확탄",
+            "text": "사신이 적을 차례로 베고, 벨수록 화면이 붉어집니다."
+          },
+          "gambit": {
+            "title": "승부탄",
+            "text": "카드 열두 장을 펼쳐 한꺼번에 날립니다. 금색 카드는 치명타입니다."
+          },
+          "jackpot": {
+            "title": "잭팟탄",
+            "text": "쏠 때마다 슬롯이 돕니다. 777이 나오면 당첨입니다."
+          },
+          "clone": {
+            "title": "클론",
+            "text": "바로 앞에 쏜 탄환을 홀로그램으로 복제합니다."
+          },
+          "finale": {
+            "title": "피날레",
+            "text": "발동하면 금빛 고리가 퍼지고 탄환을 다시 쏩니다."
+          },
+          "parry": {
+            "title": "패링",
+            "text": "떨어지는 폭탄을 받아쳐 던진 적에게 돌려보냅니다."
+          }
+        }
       }
     }
   },
@@ -65,13 +80,13 @@
     "title": "개발로그",
     "description": "CHICKEN WIND가 게임과 툴을 만들며 남기는 개발 기록입니다.",
     "empty": "아직 올린 글이 없습니다.",
+    "koreanOnly": "글은 한국어로만 씁니다.",
     "all": "전체 보기",
     "everything": "전체",
     "etc": "기타",
     "filter": "프로젝트별로 보기",
     "back": "개발로그 목록",
     "projectTitle": "{project} 개발로그",
-    "about": "{project} 소개 보기",
     "readTime": "읽는 데 {minutes}분",
     "contents": "목차",
     "newer": "다음 글",
@@ -159,5 +174,10 @@
     "downloadTitle": "Kalivra 1.0.1 내려받기",
     "downloadText": "무료이고 MIT 라이선스입니다.",
     "mac": "Apple Silicon"
+  },
+  "notFound": {
+    "title": "없는 페이지입니다",
+    "text": "주소가 바뀌었거나 잘못 입력되었습니다.",
+    "home": "홈으로 가기"
   }
 }

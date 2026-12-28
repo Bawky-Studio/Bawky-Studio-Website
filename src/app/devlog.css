@@ -10,8 +10,7 @@ body:has(.on-green) { --ground: var(--green); --text-color: var(--ink); --button
 .board-top h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: 1.05; }
 .board-top h1 .gust-word { white-space: nowrap; }
 .board-top p { margin-top: 14px; }
-.board-art, .board-chickens { width: 100%; aspect-ratio: 2; }
-.board-art { object-fit: cover; object-position: 50% 0; }
+.board-chickens { width: 100%; aspect-ratio: 2; }
 .board-chickens { display: flex; align-items: flex-end; justify-content: flex-end; }
 .board-chickens img { width: auto; height: 100%; min-height: 0; transform-origin: 50% 100%; }
 .board-chickens .board-triceps { height: 89%; margin: 0 0 -2.2% -2%; }
@@ -50,7 +49,7 @@ main .articles li:hover h2 a { text-decoration: underline; text-decoration-thick
 .avatar-triceps { background: #74427a; }
 @media (prefers-reduced-motion: reduce) { .articles li > :is(img, video) { transition: none; } .articles li:hover > :is(img, video) { transform: none; } }
 
-/* Titles only, on the dark game pages */
+/* Titles only, on the homepage and game pages */
 .posts { padding: 0 var(--gutter) clamp(40px, 5vw, 80px); }
 .posts li { border-top: 2px solid currentColor; }
 main .posts a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 40px; padding: 14px 0 16px; text-decoration: none; transition: padding .2s, background .2s; }
@@ -63,6 +62,8 @@ main .posts a:hover { padding-left: 16px; padding-right: 16px; background: var(-
 .devlog-latest > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 0 var(--gutter) 22px; }
 .game .devlog-latest { margin-top: 48px; }
 .game .devlog-latest .posts { padding-bottom: 0; }
+.on-yellow .devlog-latest { border-top: 0; }
+.on-yellow .devlog-latest .posts { padding-bottom: 24px; }
 
 /* Post */
 .post-top { position: relative; overflow: hidden; padding: 36px var(--gutter) 44px; }
@@ -70,6 +71,7 @@ main .posts a:hover { padding-left: 16px; padding-right: 16px; background: var(-
 .post-top > div > a { font-weight: 600; }
 .post-top h1 { margin: 16px 0 22px; font-size: clamp(34px, 4.3vw, 58px); line-height: 1.16; }
 .post-top .avatar { display: none; }
+.post-top .post-note { margin-top: 14px; }
 .post-writer { position: absolute; right: var(--gutter); bottom: 0; width: auto; height: min(240px, 88%); }
 .writer-triceps { margin-bottom: -11px; }
 

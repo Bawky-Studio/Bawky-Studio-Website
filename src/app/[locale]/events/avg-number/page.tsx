@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { pageMeta } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
 import { averageEvent } from "../averageEvent";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("events.average");
+  return pageMeta(t("title"), t("summary"));
+}
 
 export default function AvgNumberEventPage() {
   const t = useTranslations("events.average");

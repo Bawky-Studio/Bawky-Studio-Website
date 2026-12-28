@@ -1,15 +1,6 @@
-import { useTranslations } from "next-intl";
-import { getPosts } from "@/lib/devlog";
-import { DevlogLatest } from "../../../../components/DevlogList";
-import { GameShowcase } from "../../../../components/GameShowcase";
+import { redirect } from "@/i18n/navigation";
 
-export default function GamesPage() {
-  const t = useTranslations("games");
-  return (
-    <div className="on-ink">
-      <h1 className="page-title">{t("title")}</h1>
-      <GameShowcase linkLabel={t("more")} priority />
-      <DevlogLatest posts={getPosts()} />
-    </div>
-  );
+/** LOADED is the only game so far, so the list goes straight to it. */
+export default async function GamesPage({ params }: { params: Promise<{ locale: string }> }) {
+  redirect({ href: "/games/loaded", locale: (await params).locale });
 }

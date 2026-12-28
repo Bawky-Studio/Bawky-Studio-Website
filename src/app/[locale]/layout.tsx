@@ -1,9 +1,11 @@
 import "../globals.css";
 import "../devlog.css";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 import { bodyFont } from "../fonts";
 import { Navbar } from "../../../components/Navbar";
 import { Footer } from "../../../components/Footer";
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   const title = t("title");
   const description = t("description");
   return {
-    metadataBase: new URL("https://www.bawkystudio.com"),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     openGraph: { title, description, siteName: "CHICKEN WIND", locale, type: "website", images: [{ url: "/images/og.jpg", width: 1200, height: 630 }] },
@@ -27,18 +29,12 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: React.ReactNode }) {
   const { locale } = await params;
-
-  let messages;
-  try {
-    messages = (await import(`../../locales/${locale}.json`)).default;
-  } catch {
-    notFound();
-  }
+  if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
     <html lang={locale} className={bodyFont.variable}>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={await getMessages()}>
           <Navbar />
           <main>{children}</main>
           <Footer />

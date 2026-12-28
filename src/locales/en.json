@@ -6,7 +6,7 @@
   "nav": {
     "menu": "Menu",
     "home": "CHICKEN WIND home",
-    "games": "Games",
+    "loaded": "LOADED",
     "team": "Team",
     "devlog": "Devlog",
     "tools": "Tools",
@@ -20,21 +20,14 @@
       "making games"
     ],
     "intro": "CHICKEN WIND is an indie game studio run by Bawky and Chicken_Triceps.",
-    "loadedLink": "More about LOADED",
-    "toolTitle": "We made a balance tool, too",
-    "toolText": "Change a character’s stats in Kalivra and it graphs how their combat power shifts at every level. It’s free and open source.",
-    "toolLink": "See Kalivra",
-    "eventTitle": "How high did everyone guess?",
-    "eventText": "We asked our YouTube viewers for one number each, from 1 to 100,000.",
-    "eventLink": "See who won",
-    "youtube": "We post about development on YouTube.",
-    "youtubeLink": "DevBawky channel",
-    "eventAverage": "Average",
     "teamLink": "Meet the chickens",
-    "eventAverageNote": "This is what they averaged out to."
+    "loadedLink": "More about LOADED",
+    "youtube": "We post development videos on YouTube.",
+    "youtubeLink": "DevBawky channel"
   },
   "team": {
     "title": "The chickens",
+    "description": "Meet Bawky and Chicken_Triceps, the two chickens behind CHICKEN WIND.",
     "members": {
       "bawky": {
         "role": "Game design, programming",
@@ -47,17 +40,39 @@
     }
   },
   "games": {
-    "title": "Games",
     "keyArtAlt": "A red-haired gunslinger seen from behind, revolver drawn, in a Western town at sunset",
-    "more": "More about it",
-    "genre": "Genre",
     "team": "Made by",
-    "back": "All games",
     "items": {
       "loaded": {
-        "genre": "Bullet-building roguelike",
+        "headline": "A bullet-building roguelike set in the Old West",
         "description": "A bullet-building roguelike set in the Old West.",
-        "headline": "A bullet-building roguelike set in the Old West"
+        "about": "Load a revolver one bullet at a time, pull the trigger, and they fire in the order you loaded them. Swap the order and the enemy who survived last time goes down.",
+        "clips": {
+          "harvest": {
+            "title": "Harvest",
+            "text": "A reaper cuts down one enemy after another, and the screen reddens with each cut."
+          },
+          "gambit": {
+            "title": "Gambit",
+            "text": "Twelve cards fan out and fly at once. The gold ones are critical hits."
+          },
+          "jackpot": {
+            "title": "Jackpot",
+            "text": "Every shot spins the slots. 777 wins."
+          },
+          "clone": {
+            "title": "Clone",
+            "text": "Copies the bullet you just fired as a hologram."
+          },
+          "finale": {
+            "title": "Finale",
+            "text": "When it triggers, a gold ring bursts out and a bullet fires again."
+          },
+          "parry": {
+            "title": "Parry",
+            "text": "Knock a falling bomb back at whoever threw it."
+          }
+        }
       }
     }
   },
@@ -65,13 +80,13 @@
     "title": "Devlog",
     "description": "Notes from CHICKEN WIND on making our games and tools.",
     "empty": "No posts yet.",
+    "koreanOnly": "Posts are written in Korean only.",
     "all": "See all",
     "everything": "All",
     "etc": "Other",
     "filter": "Filter by project",
     "back": "All posts",
     "projectTitle": "{project} devlog",
-    "about": "About {project}",
     "readTime": "{minutes} min read",
     "contents": "Contents",
     "newer": "Next post",
@@ -159,5 +174,10 @@
     "downloadTitle": "Download Kalivra 1.0.1",
     "downloadText": "Free, under the MIT license.",
     "mac": "Apple Silicon"
+  },
+  "notFound": {
+    "title": "There’s no page here",
+    "text": "The address may have changed or been mistyped.",
+    "home": "Go to the homepage"
   }
 }

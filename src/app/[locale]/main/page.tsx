@@ -1,11 +1,14 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { getPosts } from "@/lib/devlog";
 import { crew } from "../../../../components/Crew";
+import { DevlogLatest } from "../../../../components/DevlogList";
+import { GameClips } from "../../../../components/GameClips";
 import { GameShowcase } from "../../../../components/GameShowcase";
 import { Gust, GustLine } from "../../../../components/Gust";
 import { YOUTUBE_URL } from "../../../../components/links";
-import { averageEvent } from "../events/averageEvent";
+import { games } from "../games/_data/gameData";
 
 export default function Home() {
   const t = useTranslations("home");
@@ -25,25 +28,11 @@ export default function Home() {
         </div>
       </Gust>
 
-      <GameShowcase linkLabel={t("loadedLink")} />
+      <GameShowcase linkLabel={t("loadedLink")}>
+        <GameClips slug="loaded" clips={games.loaded.clips!.slice(0, 3)} />
+      </GameShowcase>
 
-      <section className="home-tool">
-        <div>
-          <h2>{t("toolTitle")}</h2>
-          <p>{t("toolText")}</p>
-          <Link href="/programs" className="button">{t("toolLink")}</Link>
-        </div>
-        <Image src="/images/programs/kalivra-graph.png" alt="" width={1151} height={632} sizes="(max-width: 860px) 100vw, 64vw" />
-      </section>
-
-      <section className="home-event">
-        <h2>{t("eventTitle")}</h2>
-        <p className="giant-number"><span className="sr-only">{t("eventAverage")} </span>{averageEvent.average}</p>
-        <div>
-          <p>{t("eventText")} {t("eventAverageNote")}</p>
-          <Link href="/events/avg-number" className="button">{t("eventLink")}</Link>
-        </div>
-      </section>
+      <DevlogLatest posts={getPosts()} />
 
       <p className="home-youtube">
         {t("youtube")} <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtubeLink")}</a>

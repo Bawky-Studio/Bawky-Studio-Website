@@ -6,6 +6,8 @@ const picture = /!\[[^\]]*\]\(([^)\s]+)\)/;
 export const isClip = (src: string) => src.endsWith(".mp4");
 export const posterOf = (src: string) => src.replace(/\.mp4$/, ".jpg");
 
+export const postLang = (post: Post) => (/[가-힣]/.test(post.title + post.body) ? "ko" : "en");
+
 export const firstImage = (post: Post) => post.body.match(picture)?.[1];
 
 /** The post as running text, without headings, code, images or Markdown marks. */

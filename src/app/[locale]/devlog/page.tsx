@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { canWrite, getPosts } from "@/lib/devlog";
-import { excerpt, firstImage, isClip } from "@/lib/devlogText";
-import { grounds, projectKeys, projects } from "@/lib/devlogTypes";
+import { excerpt, firstImage, isClip, postLang } from "@/lib/devlogText";
+import { projectKeys, projects } from "@/lib/devlogTypes";
 import { Clip } from "../../../../components/Clip";
 import { crew } from "../../../../components/Crew";
 import { DevlogMeta } from "../../../../components/DevlogMeta";
@@ -30,41 +30,31 @@ export default async function DevlogPage({ searchParams }: Props) {
   const name = (key: (typeof projectKeys)[number]) => projects[key] ?? t("devlog.etc");
   const all = getPosts();
   const posts = project ? all.filter((post) => post.project === project) : all;
-  const about = {
-    loaded: { text: t("games.items.loaded.description"), href: "/games/loaded" },
-    kalivra: { text: t("tools.lead"), href: "/programs" },
-    etc: null,
-  };
-  const intro = project && about[project];
+  const count = (key: string) => all.filter((post) => post.project === key).length;
+  const tabs = projectKeys.filter((key) => key === project || count(key) > 0);
+  const koreanOnly = (await getLocale()) === "en" && posts.some((post) => postLang(post) === "ko");
 
   return (
-    <div className={`${project ? grounds[project] : "on-green"} board`}>
-      {/* Keyed so that switching tabs gives Gust the new title to move. */}
-      <Gust key={project ?? "all"} className="board-top">
+    <div className="on-green board">
+      <Gust className="board-top">
         <div>
-          <h1><GustLine text={project ? t("devlog.projectTitle", { project: name(project) }) : t("devlog.title")} /></h1>
-          <p>
-            {intro ? intro.text : t("devlog.description")}
-            {intro && <> <Link href={intro.href}>{t("devlog.about", { project: name(project) })}</Link></>}
-          </p>
+          <h1><GustLine text={t("devlog.title")} /></h1>
+          <p>{t("devlog.description")}</p>
+          {koreanOnly && <p>{t("devlog.koreanOnly")}</p>}
         </div>
-        {project === "loaded" && <Image className="board-art" src="/images/loaded-key-art.jpg" alt="" width={1920} height={960} sizes="(max-width: 860px) 100vw, 480px" priority />}
-        {project === "kalivra" && <Image className="board-art" src="/images/programs/kalivra-screenshot.png" alt="" width={1920} height={1040} sizes="(max-width: 860px) 100vw, 480px" priority />}
-        {!intro && (
-          <div className="board-chickens" aria-hidden="true">
-            {crew.map(({ key, image, size }) => (
-              <Image key={key} className={`board-${key}`} data-gust src={image} alt="" width={size[0]} height={size[1]} sizes="320px" priority />
-            ))}
-          </div>
-        )}
+        <div className="board-chickens" aria-hidden="true">
+          {crew.map(({ key, image, size }) => (
+            <Image key={key} className={`board-${key}`} data-gust src={image} alt="" width={size[0]} height={size[1]} sizes="320px" priority />
+          ))}
+        </div>
       </Gust>
 
       <div className="board-bar">
         <nav className="tabs" aria-label={t("devlog.filter")}>
-          <Link href="/devlog" aria-current={project ? undefined : "page"}>{t("devlog.everything")}<small>{all.length}</small></Link>
-          {projectKeys.map((key) => (
-            <Link key={key} href={`/devlog?project=${key}`} aria-current={key === project ? "page" : undefined}>
-              {name(key)}<small>{all.filter((post) => post.project === key).length}</small>
+          <Link href="/devlog" scroll={false} aria-current={project ? undefined : "page"}>{t("devlog.everything")}<small>{all.length}</small></Link>
+          {tabs.map((key) => (
+            <Link key={key} href={`/devlog?project=${key}`} scroll={false} aria-current={key === project ? "page" : undefined}>
+              {name(key)}<small>{count(key)}</small>
             </Link>
           ))}
         </nav>
