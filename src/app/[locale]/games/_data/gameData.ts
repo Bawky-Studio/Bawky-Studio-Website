@@ -1,13 +1,9 @@
-import { gameDataKo } from "./gameData.ko";
-import { gameDataEn } from "./gameData.en";
-import { GameData } from "../_types/GameData";
+import type { GameData } from "../_types/GameData";
 
-export const getGameDataByLocale = (locale: string): Record<string, GameData> => {
-    switch (locale) {
-        case "en":
-            return gameDataEn;
-        case "ko":
-        default:
-            return gameDataKo;
-    }
+export const games: Record<string, GameData> = {
+  loaded: {
+    title: "LOADED",
+    image: "/images/loaded-key-art.jpg",
+    team: ["Bawky", "Chicken_Triceps"],
+  },
 };

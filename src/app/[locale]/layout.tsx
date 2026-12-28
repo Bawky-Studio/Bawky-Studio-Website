@@ -1,24 +1,31 @@
 import "../globals.css";
+import "../devlog.css";
+import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { bodyFont } from "../fonts";
 import { Navbar } from "../../../components/Navbar";
 import { Footer } from "../../../components/Footer";
-import { PageMotion } from "../../../components/PageMotion";
-import { NextIntlClientProvider } from "next-intl";
-import { notFound } from "next/navigation";
 
-export const metadata ={
-  title: "CHICKEN WIND — Small team. Big gust.",
-  icons:{
-    icon: "/chicken-wind.svg"
-  }
+type LocaleParams = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("title");
+  const description = t("description");
+  return {
+    metadataBase: new URL("https://www.bawkystudio.com"),
+    title,
+    description,
+    openGraph: { title, description, siteName: "CHICKEN WIND", locale, type: "website", images: [{ url: "/images/og.jpg", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
+    icons: { icon: "/images/chicken-wind-mark.png", apple: "/images/chicken-wind-mark.png" },
+  };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LocaleLayout({ children, params }: LocaleParams & { children: React.ReactNode }) {
   const { locale } = await params;
 
   let messages;
@@ -29,14 +36,12 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
-      <body className="cw-body">
+    <html lang={locale} className={bodyFont.variable}>
+      <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Navbar />
-          <main className="cw-main">{children}</main>
-          <PageMotion />
+          <main>{children}</main>
           <Footer />
-
         </NextIntlClientProvider>
       </body>
     </html>

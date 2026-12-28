@@ -1,2 +1,1 @@
-import { Crew } from "../../../../components/Crew";
-export default function Team() { return <div className="cw-about"><Crew/></div>; }
+export { default } from "../about/page";

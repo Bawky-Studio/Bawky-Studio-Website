@@ -1,14 +1,53 @@
-"use client";
-import { useLocale } from "next-intl";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { ChickenArt } from "../../../../components/ChickenArt";
-import { Crew } from "../../../../components/Crew";
+import { crew } from "../../../../components/Crew";
 import { GameShowcase } from "../../../../components/GameShowcase";
+import { Gust, GustLine } from "../../../../components/Gust";
+import { YOUTUBE_URL } from "../../../../components/links";
+import { averageEvent } from "../events/averageEvent";
+
 export default function Home() {
- const ko=useLocale()==='ko';
- return <div className="cw-home"><section className="cw-hero"><div className="cw-hero-copy"><span className="cw-eyebrow"><span className="cw-status-dot"/> INDEPENDENT GAME STUDIO</span><h1>SMALL TEAM.<br/>BIG <span className="cw-gust">GUST<svg viewBox="0 0 350 18" aria-hidden="true"><path d="M4 12Q150-2 345 8M40 17Q200 7 316 15"/></svg></span><span className="cw-red">!</span></h1><p>{ko?<>조금 엉뚱하고, 잔뜩 살아 있는.<br/>우리는 오래 기억될 게임을 만듭니다.</>:<>A little strange. A whole lot of character.<br/>We make games that stick with you.</>}</p><div className="cw-hero-actions"><Link className="cw-button" href="/games">{ko?'게임 둘러보기':'EXPLORE OUR GAMES'} <ArrowUpRight size={21}/></Link><a href="#crew" className="cw-text-link">{ko?'우리는 누구?':'MEET THE CREW'} ↗</a></div><span className="cw-hero-note">A LITTLE WIND. A LOT OF CHARACTER.</span></div><div className="cw-hero-art"><div className="cw-art-disc"/><span className="cw-art-label">CAUTION: FRESH IDEAS AHEAD</span><ChickenArt/><span className="cw-art-sticker">100%<br/><small>INDIE SPIRIT</small></span><span className="cw-art-caption">FIG. 01 — CHICKEN, WITH A CHANCE OF WIND.</span></div><a href="#games" className="cw-scroll">SCROLL FOR THE GOOD STUFF <ArrowDown size={15}/></a></section><div className="cw-ticker"><div>GAMES WITH CHARACTER <span>✳</span> A LITTLE BIT OF CHAOS <span>✳</span> CHICKEN WIND <span>✳</span> GAMES WITH CHARACTER <span>✳</span> A LITTLE BIT OF CHAOS</div></div>
- <section className="cw-games" id="games"><div className="cw-section-top"><div><span className="cw-eyebrow">STRAIGHT FROM THE COOP</span><h2>OUR GAMES<span>.</span></h2></div><Link href="/games" className="cw-text-link">{ko?'모든 게임 보기':'ALL GAMES'} <ArrowUpRight size={18}/></Link></div><GameShowcase/></section>
- <section className="cw-manifesto"><span className="cw-eyebrow">A NOTE FROM THE STUDIO</span><h2>{ko?<>작은 팀.<br/>상상력은 <span>자유롭게.</span></>:<>SMALL FLOCK.<br/><span>WILD IMAGINATION.</span></>}</h2><p>{ko?'과장된 표정, 예상 밖의 전개, 손끝에 남는 재미. 카툰의 자유로운 에너지를 우리만의 게임으로 옮깁니다.':'Expressive characters. Unexpected turns. Play that stays with you. We bring the freewheeling energy of cartoons into our games.'}</p><Link href="/about" className="cw-text-link">{ko?'CHICKEN WIND 이야기':'OUR STORY'} <ArrowUpRight size={18}/></Link><span className="cw-manifesto-star" aria-hidden="true">✳</span></section><Crew/>
- <section className="cw-extras"><span className="cw-eyebrow">OUTSIDE THE GAME</span><h2>{ko?'딴짓도 진지하게.':'SIDE QUESTS WELCOME.'}</h2><div><Link href="/programs">{ko?'도구와 실험':'TOOLS & EXPERIMENTS'} <ArrowUpRight/></Link><Link href="/events">{ko?'커뮤니티 이벤트':'COMMUNITY EVENTS'} <ArrowUpRight/></Link></div></section><section className="cw-contact"><div><span className="cw-eyebrow">FOLLOW THE WIND</span><h2>{ko?'다음 소동도 함께해요.':'MORE CHAOS TO COME.'}</h2><p>{ko?'만들고, 실험하고, 가끔은 삐끗하는 우리의 이야기.':'Games, experiments, and occasional happy accidents.'}</p></div><a href="https://www.youtube.com/@DevBawky" target="_blank" rel="noopener noreferrer" className="cw-button cw-button-cream">YOUTUBE <ArrowUpRight/></a></section></div>;
+  const t = useTranslations("home");
+  return (
+    <div className="on-yellow">
+      <Gust className="hero">
+        <div className="hero-mark" aria-hidden="true" />
+        <h1>{(t.raw("title") as string[]).map((line) => <GustLine key={line} text={line} />)}</h1>
+        <div className="hero-intro">
+          <p>{t("intro")}</p>
+          <Link href="/about">{t("teamLink")}</Link>
+        </div>
+        <div className="hero-chickens" aria-hidden="true">
+          {crew.map(({ key, image, size }) => (
+            <Image key={key} className={`hero-${key}`} data-gust src={image} alt="" width={size[0]} height={size[1]} sizes="50vw" priority />
+          ))}
+        </div>
+      </Gust>
+
+      <GameShowcase linkLabel={t("loadedLink")} />
+
+      <section className="home-tool">
+        <div>
+          <h2>{t("toolTitle")}</h2>
+          <p>{t("toolText")}</p>
+          <Link href="/programs" className="button">{t("toolLink")}</Link>
+        </div>
+        <Image src="/images/programs/kalivra-graph.png" alt="" width={1151} height={632} sizes="(max-width: 860px) 100vw, 64vw" />
+      </section>
+
+      <section className="home-event">
+        <h2>{t("eventTitle")}</h2>
+        <p className="giant-number"><span className="sr-only">{t("eventAverage")} </span>{averageEvent.average}</p>
+        <div>
+          <p>{t("eventText")} {t("eventAverageNote")}</p>
+          <Link href="/events/avg-number" className="button">{t("eventLink")}</Link>
+        </div>
+      </section>
+
+      <p className="home-youtube">
+        {t("youtube")} <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtubeLink")}</a>
+      </p>
+    </div>
+  );
 }

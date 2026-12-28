@@ -1,9 +1,46 @@
 "use client";
-import { Link, usePathname } from "@/i18n/navigation";
-import { useLocale } from "next-intl";
+
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import { YOUTUBE_URL } from "./links";
+
+const pages = [
+  { href: "/games", key: "games" },
+  { href: "/devlog", key: "devlog" },
+  { href: "/about", key: "team" },
+  { href: "/programs", key: "tools" },
+  { href: "/events", key: "events" },
+] as const;
+
 export function Navbar() {
- const locale = useLocale(); const pathname = usePathname(); const [open,setOpen] = useState(false);
- return <header className="cw-header"><Link href="/main" className="cw-logo" aria-label="CHICKEN WIND home"><span className="cw-logo-icon">✳</span><span>CHICKEN<br/>WIND<sup>®</sup></span></Link><button className="cw-menu-toggle" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="main-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav id="main-navigation" className={`cw-nav ${open?'is-open':''}`} aria-label="Main navigation">{[['/games','GAMES'],['/about','THE CREW'],['/programs','EXTRAS']].map(([href,label])=><Link href={href} key={href} onClick={()=>setOpen(false)} aria-current={pathname.startsWith(href)?'page':undefined}>{label}</Link>)}<Link href={pathname} locale={locale==='ko'?'en':'ko'} onClick={()=>setOpen(false)} className="cw-language">{locale==='ko'?'EN':'KO'} ↗</Link><a className="cw-nav-social" href="https://www.youtube.com/@DevBawky" target="_blank" rel="noopener noreferrer">YOUTUBE <ArrowUpRight size={16}/></a></nav></header>;
+  const t = useTranslations("nav");
+  const locale = useLocale();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="site-header">
+      <Link href="/main" className="site-logo" aria-label={t("home")} onClick={close}>
+        <Image src="/images/chicken-wind-mark.png" alt="" width={506} height={489} priority />
+        <span>CHICKEN WIND</span>
+      </Link>
+      <button className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
+        {t("menu")}
+      </button>
+      <nav id="main-navigation" className={open ? "site-nav is-open" : "site-nav"}>
+        {pages.map(({ href, key }) => (
+          <Link key={href} href={href} onClick={close} aria-current={pathname.startsWith(href) ? "page" : undefined}>
+            {t(key)}
+          </Link>
+        ))}
+        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtube")}</a>
+        <Link href={pathname} locale={locale === "ko" ? "en" : "ko"} onClick={close} className="language">
+          {t("language")}
+        </Link>
+      </nav>
+    </header>
+  );
 }

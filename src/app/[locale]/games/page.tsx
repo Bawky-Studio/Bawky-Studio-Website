@@ -1,7 +1,15 @@
-"use client";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
+import { getPosts } from "@/lib/devlog";
+import { DevlogLatest } from "../../../../components/DevlogList";
 import { GameShowcase } from "../../../../components/GameShowcase";
+
 export default function GamesPage() {
- const ko = useLocale() === 'ko';
- return <section className="cw-games cw-games-page"><div className="cw-section-top"><div><span className="cw-eyebrow">STRAIGHT FROM THE COOP</span><h1>OUR GAMES<span>.</span></h1></div><span className="cw-eyebrow">CHICKEN WIND / {ko ? '게임' : 'GAMES'}</span></div><GameShowcase/></section>;
+  const t = useTranslations("games");
+  return (
+    <div className="on-ink">
+      <h1 className="page-title">{t("title")}</h1>
+      <GameShowcase linkLabel={t("more")} priority />
+      <DevlogLatest posts={getPosts()} />
+    </div>
+  );
 }

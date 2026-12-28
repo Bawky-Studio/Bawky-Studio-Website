@@ -1,13 +1,11 @@
-// app/games/_types/GameData.ts
+/** Text shown to players lives in src/locales under games.items.<slug>. */
 export interface GameData {
-    title: string;
-    image: string;
-    description: string;
-    genre: string;
-    platform: string[];
-    releaseDate: string;
-    team: string[];
-    features: string[];
-    trailerUrl?: string; // ✅ YouTube 영상 URL
-    steamUrl?: string;   // ✅ Steam 스토어 페이지 URL
+  title: string;
+  image: string;
+  team: string[];
+  /** Real gameplay captures, shown below the key art. */
+  screenshots?: string[];
+  /** YouTube embed URL. */
+  trailerUrl?: string;
+  steamUrl?: string;
 }

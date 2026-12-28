@@ -2,26 +2,19 @@
 
 import { useEffect, useState } from "react";
 
-export default function GameLoader({ slug }: { slug: string }) {
-  const [isLoaded, setIsLoaded] = useState(false);
+type Status = "loading" | "ready" | "missing";
+
+export default function GameLoader({ slug, unavailable }: { slug: string; unavailable: React.ReactNode }) {
+  const [status, setStatus] = useState<Status>("loading");
+  const src = `/webgl/${slug}/index.html`;
 
   useEffect(() => {
-    console.log(`Loading WebGL build for ${slug}`);
-    const timer = setTimeout(() => setIsLoaded(true), 1000);
-    return () => clearTimeout(timer);
-  }, [slug]);
+    fetch(src, { method: "HEAD" })
+      .then((res) => setStatus(res.ok ? "ready" : "missing"))
+      .catch(() => setStatus("missing"));
+  }, [src]);
 
-  return (
-    <div className="w-full flex justify-center items-center">
-      {!isLoaded ? (
-        <p className="text-neutral-400">Loading game...</p>
-      ) : (
-        <iframe
-          src={`/webgl/${slug}/index.html`}
-          className="w-screen h-screen border-none"
-          allowFullScreen
-        />
-      )}
-    </div>
-  );
+  if (status === "loading") return null;
+  if (status === "missing") return unavailable;
+  return <iframe src={src} title={slug} className="game-frame" allowFullScreen />;
 }
