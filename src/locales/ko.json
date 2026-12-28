@@ -1,148 +1,216 @@
 {
-    "nav": {
-      "home": "홈",
-      "games": "게임",
-      "team": "팀",
-      "about": "소개"
-    },
-    "games": {
-      "title": "프로젝트",
-      "main": "메인 프로젝트",
-      "side": "사이드 프로젝트",
-      "viewDetails": "자세히 보기",
-      "playNow": "지금 플레이",
-      "projects": {
-        "betdown_duel": {
-          "title": "BETDOWN: DUEL & BET",
-          "description": "서부식 마이크로 배틀 + 베팅이 결합된 스튜디오 메인 프로젝트"
-        },
-        "fataldraw": {
-          "title": "BETDOWN: FATALDRAW",
-          "description": "서부 도박 세계에서 리스크를 쏘고, 운명을 정산하라"
-        }
-      }
-    },
-    "events": {
-      "title": "COMMUNITY EVENTS",
-      "intro": "Bawky Studio가 주최하는 참여형 실험 이벤트를 확인해보세요.<br>데이터와 게임이 만나는 순간, 당신의 선택이 통계가 됩니다.",
-      "back": "← 홈으로 돌아가기",
-      "cards": {
-        "avg-number": {
-          "title": "Guess the Average",
-          "desc": "한 이벤트 안에서 두 가지 승자가 결정됩니다.<br>1: 전체 입력값의 <strong>평균에 가장 가까운 사람</strong><br>2: <strong>중복되지 않은 수 중 가장 작은 수</strong>를 선택한 사람<br>두 조건 모두 자동으로 계산되어 결과가 공개됩니다.",
-          "status": "active",
-          "link": "/events/avg-number",
-          "image": "/images/event-average.png"
-        },
-        "quickdraw": {
-          "title": "QUICKDRAW DEMO CHAMPIONSHIP (QDC)",
-          "desc": "QUICKDRAW 최강자가 되어보세요!",
-          "status": "upcoming",
-          "link": "#",
-          "image": "/images/event-qdc.png"
-        },
-        "mystery": {
-          "title": "Mystery",
-          "desc": "다가올 이벤트를 기대해주세요!",
-          "status": "upcoming",
-          "link": "#",
-          "image": "/images/event-mystery.png"
-        }
+  "meta": {
+    "title": "CHICKEN WIND | 인디 게임 스튜디오",
+    "description": "닭 두 마리가 만드는 인디 게임 스튜디오. 서부 배경 불릿 빌딩 로그라이크 LOADED와 게임 밸런스 툴 Kalivra를 만들었습니다."
+  },
+  "nav": {
+    "menu": "메뉴",
+    "home": "CHICKEN WIND 홈",
+    "loaded": "LOADED",
+    "team": "팀",
+    "devlog": "개발로그",
+    "tools": "툴",
+    "events": "이벤트",
+    "language": "English",
+    "youtube": "유튜브"
+  },
+  "home": {
+    "title": [
+      "닭 두 마리가",
+      "게임을 만듭니다"
+    ],
+    "intro": "CHICKEN WIND는 Bawky와 Chicken_Triceps, 둘이서 하는 인디 게임 스튜디오입니다.",
+    "teamLink": "어떤 닭들인지 보기",
+    "loadedLink": "LOADED 자세히 보기",
+    "youtube": "개발 영상은 유튜브에 올립니다.",
+    "youtubeLink": "DevBawky 채널"
+  },
+  "team": {
+    "title": "만드는 닭들",
+    "description": "CHICKEN WIND를 만드는 Bawky와 Chicken_Triceps를 소개합니다.",
+    "members": {
+      "bawky": {
+        "role": "기획, 프로그래밍",
+        "quote": "뾰족한 재미를 탐구합니다"
       },
-      "avg-number": {
-        "title": "Guess the Average",
-        "description": "입력된 숫자들의 평균에 가장 가까운 사람,<br>그리고 중복되지 않은 수 중 가장 작은 값을 입력한 사람이<br>Bawky Studio 공식 기록에 등재됩니다.",
-        "timer": {
-          "label": "이벤트 종료까지 남은 시간",
-          "ended": "이벤트가 종료되었습니다."
-        },
-        "eventEnded": {
-          "title": "이벤트 결과"
-        },
-        "results": {
-          "overallAverage": {
-            "label": "전체 평균",
-            "value": "25,713.81"
+      "triceps": {
+        "role": "게임 아트",
+        "quote": "No Excuses"
+      }
+    }
+  },
+  "games": {
+    "keyArtAlt": "해 질 녘 서부 마을에 총을 들고 서 있는 붉은 머리 총잡이의 뒷모습",
+    "team": "만든 사람",
+    "fun": "핵심 재미",
+    "items": {
+      "loaded": {
+        "headline": "서부를 배경으로 한 불릿 빌딩 로그라이크",
+        "description": "서부를 배경으로 한 불릿 빌딩 로그라이크입니다.",
+        "about": "리볼버에 탄환을 한 발씩 넣고, 방아쇠를 당겨 장전한 순서대로 쏩니다. 같은 탄환이라도 순서를 바꾸면 살아남던 적이 쓰러집니다.",
+        "facts": [
+          {
+            "title": "장르",
+            "text": "턴제 불릿 빌딩 로그라이크"
           },
-          "labels": {
-            "participantId": "참가자 ID",
-            "submittedNumber": "제출 숫자",
-            "note": "비고"
+          {
+            "title": "배경",
+            "text": "서부"
           },
-          "avgClosest": {
-            "title": "Closest Average",
-            "username": "@bookarena-iv1wg",
-            "number": "25,624",
-            "description": "결과와 단 89 차이"
+          {
+            "title": "탄환",
+            "text": "71종, 일반부터 전설까지 네 등급"
           },
-          "lowestUnique": {
-            "title": "Smallest Unique",
-            "username": "@user-asdfghjklzxcvbn",
-            "number": "2",
-            "description": "유일한 최소값"
+          {
+            "title": "만든 사람",
+            "text": "Bawky, Chicken_Triceps"
+          }
+        ],
+        "fun": [
+          {
+            "title": "순서를 바꾸면 결과가 바뀝니다",
+            "text": "표식을 남기는 탄을 먼저 쏘고, 표식이 있을 때 더 아픈 탄을 뒤에 넣습니다. 같은 탄환인데 순서만 바꿔도 살아남던 적이 쓰러집니다."
+          },
+          {
+            "title": "한 발 더 넣을까, 지금 쏠까",
+            "text": "한 발을 장전할 때마다 적에게 차례가 넘어갑니다. 위험을 참고 여섯 발을 모으면 한 턴에 모두 쏩니다."
+          },
+          {
+            "title": "적의 공격은 받아칩니다",
+            "text": "적의 차례에는 타이밍에 맞춰 패링합니다. 떨어지는 폭탄도 던진 자리로 돌려보냅니다."
+          }
+        ],
+        "clips": {
+          "harvest": {
+            "title": "수확탄",
+            "text": "사신이 적을 차례로 베고, 벨수록 화면이 붉어집니다."
+          },
+          "gambit": {
+            "title": "승부탄",
+            "text": "카드 열두 장을 펼쳐 한꺼번에 날립니다. 금색 카드는 치명타입니다."
+          },
+          "jackpot": {
+            "title": "잭팟탄",
+            "text": "쏠 때마다 슬롯이 돕니다. 777이 나오면 당첨입니다."
+          },
+          "clone": {
+            "title": "클론",
+            "text": "바로 앞에 쏜 탄환을 홀로그램으로 복제합니다."
+          },
+          "finale": {
+            "title": "피날레",
+            "text": "발동하면 금빛 고리가 퍼지고 탄환을 다시 쏩니다."
+          },
+          "parry": {
+            "title": "패링",
+            "text": "떨어지는 폭탄을 받아쳐 던진 적에게 돌려보냅니다."
           }
         }
       }
-    },
-    "about": {
-      "heroTitle": "ABOUT US",
-      "intro": {
-        "text": "<strong>Bawky Studio</strong>는 작은 팀이지만 <strong>뾰족한 재미가 있는</strong> 게임을 만듭니다.<br> 우리는 <accent>유머</accent>와 <accent>개성</accent>이 중요하다고 느끼는 팀입니다."
-      },
-      "philosophy": {
-        "title": "⚡ 철학",
-        "text": "우리는 플레이어가 웃으며 즐기고, 확실한 피처가 있는 게임을 만듭니다. 이상하지만 재밌다면, 그게 바로 우리의 의도입니다."
-      },
-      "focus": {
-        "title": "🎮 추구",
-        "text": "멀티플레이, 심리전, 그리고 예측할 수 없는 시스템, 매 세션이 새로워지는 경험을 추구합니다."
-      },
-      "identity": {
-        "title": "🐔 MOTTO",
-        "text": "게임 개발은 즐겁게!"
-      },
-      "team": {
-        "title": "MEMBERS",
-        "BawkZilla": "기회는 만드는 것이다",
-        "Hyuki": "미래의 내가 현재의 나를 응원하고있다",
-        "Triceps": "No Excuses",
-        "Ika": "Communication, Compromise, Consideration",
-        "LittleBread": "나는 빵이다"
-      },
-      "promise": {
-        "title": "OUR PROMISE",
-        "text": "“게임을 제작하면서도 즐길 수 있는 게임을 만들겠습니다”"
-      },
-      "join": {
-        "title": "JOIN OUR TEAM",
-        "text": "우리는 게임을 사랑하는 개발자, 아티스트, 그리고 괴짜들을 항상 기다립니다.<br>당신이 그 중 하나라면, 우리에게 연락 주세요.",
-        "button": "지금 지원하기 →"
-      },
-      "back": "← 홈으로 돌아가기"
-    },
-    "teams": {
-      "title": "<h2>저희 스튜디오에 지원해주셔서 감사합니다!<br>각 직군에 호버하면 세부적인 역할이 등장합니다.<br>(아직 구현되지 않은 페이지입니다.)</h2><br><strong>현재 소중한 아티스트 분들을 찾고 있습니다.<br>신생 인디 게임 팀에 관심 있으신 분은<br>디스코드로 연락 주세요!"
-    },
-    "programs": {
-      "title": "프로그램",
-      "description": "Bawky Studio에서 개발한 강력한 도구입니다. 다운로드하여 설치하시면 바로 사용하실 수 있습니다.",
-      "download": "다운로드",
-      "version": "버전",
-      "platforms": "플랫폼",
-      "viewOnGitHub": "GitHub에서 보기",
-      "empty": "현재 제공되는 프로그램이 없습니다. 곧 업데이트될 예정입니다!",
-      "comingSoon": {
-        "title": "더 많은 프로그램 개발 예정",
-        "description": "새로운 도구와 유틸리티를 지속적으로 개발하고 있습니다.<br />곧 더 많은 프로그램을 만나보실 수 있습니다!"
-      },
-      "items": {
-        "kalivra": {
-          "title": "Kalivra",
-          "description": "Kalivra는 오픈소스 게임 밸런스 분석 및 시뮬레이션 도구입니다.<br />복잡한 게임 밸런스 데이터를 GUI 환경에서 실험하고 분석하여,<br />감이 아닌 설명 가능한 데이터 기반 밸런싱을 가능하게 합니다.",
-          "version": "1.0.1",
-          "platforms": "Windows (Mac & Linux 지원 예정)"
-        }
-      }
     }
+  },
+  "devlog": {
+    "title": "개발로그",
+    "description": "CHICKEN WIND가 게임과 툴을 만들며 남기는 개발 기록입니다.",
+    "empty": "아직 올린 글이 없습니다.",
+    "koreanOnly": "글은 한국어로만 씁니다.",
+    "all": "전체 보기",
+    "everything": "전체",
+    "etc": "기타",
+    "filter": "프로젝트별로 보기",
+    "back": "개발로그 목록",
+    "projectTitle": "{project} 개발로그",
+    "readTime": "읽는 데 {minutes}분",
+    "contents": "목차",
+    "newer": "다음 글",
+    "older": "이전 글",
+    "write": "글쓰기",
+    "edit": "글 고치기",
+    "editor": {
+      "title": "제목",
+      "project": "프로젝트",
+      "author": "글쓴이",
+      "date": "날짜",
+      "body": "본문",
+      "placeholder": "본문을 적어 주세요. 이미지는 붙여넣거나 끌어다 놓아도 됩니다. 유튜브 주소를 한 줄에 하나만 적으면 영상으로 나옵니다.",
+      "heading": "소제목",
+      "bold": "굵게",
+      "list": "목록",
+      "code": "코드",
+      "image": "이미지 넣기",
+      "preview": "미리보기",
+      "continue": "계속 쓰기",
+      "save": "저장",
+      "cancel": "취소",
+      "delete": "삭제",
+      "deleteAsk": "이 글을 지울까요?",
+      "deleteYes": "지우기",
+      "deleteNo": "그대로 두기",
+      "saveError": "저장하지 못했습니다. 개발 서버가 켜져 있는지 확인해 주세요.",
+      "deleteError": "지우지 못했습니다. 개발 서버가 켜져 있는지 확인해 주세요.",
+      "imageError": "이미지를 넣지 못했습니다. PNG, JPG, WebP, GIF만 넣을 수 있습니다."
+    }
+  },
+  "events": {
+    "title": "이벤트",
+    "intro": "유튜브 채널에서 시청자와 함께 한 이벤트입니다.",
+    "closed": "종료",
+    "upcoming": "준비 중",
+    "average": {
+      "title": "평균 맞히기",
+      "period": "2025년 10월 27일 ~ 11월 2일",
+      "summary": "1부터 100,000 사이의 숫자를 하나씩 받아, 평균에 가장 가까운 사람과 아무도 겹치지 않은 가장 작은 수를 쓴 사람을 뽑았습니다.",
+      "averageLabel": "전체 평균",
+      "closest": "평균에 가장 가까운 사람",
+      "closestNote": "평균과 {diff} 차이",
+      "lowest": "겹치지 않은 가장 작은 수",
+      "video": "결과 발표 영상",
+      "link": "결과 보기",
+      "back": "이벤트 목록"
+    },
+    "qdc": {
+      "title": "QUICKDRAW DEMO CHAMPIONSHIP",
+      "summary": "QUICKDRAW 데모로 겨루는 대회입니다. 일정이 정해지면 유튜브에 올리겠습니다."
+    }
+  },
+  "tools": {
+    "title": "Kalivra",
+    "lead": "수치를 바꾸면 전투력이 어떻게 달라지는지 그래프로 보여주는 게임 밸런스 툴입니다.",
+    "download": "내려받기",
+    "source": "GitHub에서 소스 보기",
+    "screenshotAlt": "Kalivra 전체 화면. 왼쪽에 유닛 스탯, 가운데에 레벨별 전투력 그래프, 오른쪽에 아이템 효과가 있다",
+    "features": {
+      "graph": {
+        "title": "고치기 전과 후를 겹쳐 봅니다",
+        "text": "스냅샷을 저장해 두면 예전 수치는 점선, 지금 수치는 실선으로 한 그래프에 나옵니다."
+      },
+      "stats": {
+        "title": "스탯은 칸에 바로 적습니다",
+        "text": "기본값과 레벨당 증가량을 유닛마다 입력합니다. 잘못 고쳐도 Ctrl + Z로 되돌립니다."
+      },
+      "effects": {
+        "title": "아이템에 조건을 겁니다",
+        "text": "‘적중 시 65% 확률로 회복’ 같은 효과를 만들고, 적용할 유닛을 고릅니다."
+      },
+      "log": {
+        "title": "너무 센 유닛을 알려 줍니다",
+        "text": "전체 레벨 중 몇 %에서 과하게 강한지 로그에 표시합니다."
+      }
+    },
+    "moreTitle": "그 밖의 기능",
+    "more": [
+      "전투를 10,000번 돌리는 몬테카를로 시뮬레이션",
+      "여러 유닛의 수치를 표에서 한꺼번에 수정",
+      "JSON, CSV, C#, ScriptableObject로 내보내기",
+      "Unity와 Unreal 프로젝트 폴더로 바로 내보내기"
+    ],
+    "downloadTitle": "Kalivra 1.0.1 내려받기",
+    "downloadText": "무료이고 MIT 라이선스입니다.",
+    "mac": "Apple Silicon"
+  },
+  "notFound": {
+    "title": "없는 페이지입니다",
+    "text": "주소가 바뀌었거나 잘못 입력되었습니다.",
+    "home": "홈으로 가기"
   }
-  
+}

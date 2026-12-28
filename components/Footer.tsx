@@ -1,6 +1,15 @@
-export const Footer = () => (
-    <footer className="border-t border-primary/30 text-center py-6 mt-10 text-sm text-gray-400">
-      © 2025 Bawky Studio All Rights Reserved.
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { YOUTUBE_URL } from "./links";
+
+export const Footer = () => {
+  const t = useTranslations("nav");
+  return (
+    <footer className="site-footer">
+      <span>© {new Date().getFullYear()} CHICKEN WIND</span>
+      <Link href="/events">{t("events")}</Link>
+      <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtube")}</a>
+      <a href="https://github.com/DevBawky" target="_blank" rel="noopener noreferrer">GitHub</a>
     </footer>
   );
-  
+};

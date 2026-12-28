@@ -1,15 +1,12 @@
-// app/games/[slug]/layout.tsx
-export default function GameLayout({
-    children,
-  }: {
-    children: React.ReactNode;
-  }) {
-    return (
-      <html lang="en">
-        <body className="bg-black text-white overflow-hidden">
-          {children}
-        </body>
-      </html>
-    );
-  }
-  
+import "../../../globals.css";
+import { bodyFont } from "../../../fonts";
+
+export const metadata = { title: "BETDOWN: QUICKDRAW | CHICKEN WIND" };
+
+export default function GameLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" className={bodyFont.variable}>
+      <body className="game-view">{children}</body>
+    </html>
+  );
+}

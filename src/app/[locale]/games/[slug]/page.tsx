@@ -1,28 +1,21 @@
-"use client";
-
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { pageMeta } from "@/lib/site";
 import GameDetail from "../_components/GameDetail";
-import { getGameDataByLocale } from "../_data/gameData";
+import { games } from "../_data/gameData";
 
-interface GamePageProps {
-    params: {
-        slug: string;
-        locale: string;
-    };
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  if (!Object.hasOwn(games, slug)) return {};
+  const t = await getTranslations("games");
+  return pageMeta(games[slug].title, t(`items.${slug}.description`), games[slug].image);
 }
 
-export default function GamePage({ params }: GamePageProps) {
-    const { slug, locale } = params;
-
-    const gameData = getGameDataByLocale(locale);
-    const data = gameData[slug];
-
-    if (!data) {
-        return (
-            <section className="min-h-screen flex items-center justify-center bg-neutral-950 text-neutral-400">
-                Game not found
-            </section>
-        );
-    }
-
-    return <GameDetail data={data} />;
+export default async function GamePage({ params }: Props) {
+  const { slug } = await params;
+  if (!Object.hasOwn(games, slug)) notFound();
+  return <GameDetail slug={slug} data={games[slug]} />;
 }

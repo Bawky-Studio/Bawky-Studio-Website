@@ -1,77 +1,55 @@
 "use client";
-import { Link } from "@/i18n/navigation"
-import { usePathname } from "@/i18n/navigation";
-import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { YOUTUBE_URL } from "./links";
 
-export const Navbar = () => {
-  const pathname = usePathname(); // ✅ locale 제거된 경로 반환 (예: "/games")
+const pages = [
+  { href: "/games/loaded", key: "loaded" },
+  { href: "/devlog", key: "devlog" },
+  { href: "/about", key: "team" },
+  { href: "/programs", key: "tools" },
+] as const;
+
+export function Navbar() {
+  const t = useTranslations("nav");
   const locale = useLocale();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const router = useRouter();
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const otherLocale = locale === "ko" ? "en" : "ko";
+  const close = () => setOpen(false);
 
-  const switchLocale = locale === "en" ? "ko" : "en";
-
-  const handleLanguageSwitch = () => {
-    setIsTransitioning(true);
-
-    setTimeout(() => {
-      // ✅ next-intl 구조에서 올바른 로케일 prefix 경로 생성
-      const newPath = `/${switchLocale}${pathname}`;
-      router.push(newPath);
-      setIsTransitioning(false);
-    }, 300);
+  /** Keeps the ?project= filter, which the plain link would drop. */
+  const switchLanguage = (event: React.MouseEvent) => {
+    close();
+    if (!window.location.search || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    router.push(pathname + window.location.search, { locale: otherLocale });
   };
 
   return (
-    <>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-[rgba(0,0,0,0.8)] backdrop-blur-md border-b border-[#222]/60 px-6 py-4 flex justify-between items-center">
-        {/* 로고 */}
-        <h1 className="font-press text-primary text-xs sm:text-sm">BAWKY</h1>
-
-        {/* 메뉴 */}
-        <div className="flex gap-6 text-[11px] sm:text-sm text-gray-200 items-center">
-          <Link href="/" locale={locale}>Home</Link>
-          <Link href="/games" locale={locale}>Games</Link>
-          <Link href="/events" locale={locale}>Event</Link>
-          <Link href="/programs" locale={locale}>Softwares</Link>
-          <Link href="/about" locale={locale}>About</Link>
-
-          {/* 구분선 */}
-          <span className="text-gray-500">|</span>
-
-          {/* 🌐 언어 토글 */}
-          <button
-            onClick={handleLanguageSwitch}
-            className="text-gray-400 hover:text-accent transition-colors text-[11px] sm:text-sm font-semibold"
-          >
-            {locale === "en" ? (
-              <>
-                🇰🇷 <span className="ml-1">KR</span>
-              </>
-            ) : (
-              <>
-                🇺🇸 <span className="ml-1">EN</span>
-              </>
-            )}
-          </button>
-        </div>
+    <header className="site-header">
+      <Link href="/main" className="site-logo" aria-label={t("home")} onClick={close}>
+        <Image src="/images/chicken-wind-mark.png" alt="" width={506} height={489} priority />
+        <span>CHICKEN WIND</span>
+      </Link>
+      <button className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
+        {t("menu")}
+      </button>
+      <nav id="main-navigation" className={open ? "site-nav is-open" : "site-nav"}>
+        {pages.map(({ href, key }) => (
+          <Link key={href} href={href} onClick={close} aria-current={pathname.startsWith(href) ? "page" : undefined}>
+            {t(key)}
+          </Link>
+        ))}
+        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">{t("youtube")}</a>
+        <Link href={pathname} locale={otherLocale} onClick={switchLanguage} className="language">
+          {t("language")}
+        </Link>
       </nav>
-
-      {/* 페이드 전환 오버레이 */}
-      <AnimatePresence>
-        {isTransitioning && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black z-[100] pointer-events-none"
-          />
-        )}
-      </AnimatePresence>
-    </>
+    </header>
   );
-};
+}

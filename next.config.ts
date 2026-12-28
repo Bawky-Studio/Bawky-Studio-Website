@@ -3,13 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
   
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // Devlog posts are read from disk when a page is requested.
+  outputFileTracingIncludes: { "/**": ["./content/devlog/**/*"] },
 };
   
 const withNextIntl = createNextIntlPlugin();

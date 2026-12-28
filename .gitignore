@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.pnpm-store
 /.pnp
 .pnp.*
 .yarn/*
@@ -44,3 +45,7 @@ next-env.d.ts
 appspec.yml
 scripts/after-deploy.sh
 .github/workflows/deploy.yaml
+
+# local backups
+.tmp/
+*.tgz

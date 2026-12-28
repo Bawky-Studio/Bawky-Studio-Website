@@ -1,175 +1,216 @@
 {
-    "nav": {
-      "home": "Home",
-      "games": "Games",
-      "team": "Team",
-      "about": "About"
-    },
-    "games": {
-      "title": "Projects",
-      "main": "Main Project",
-      "side": "Side Project",
-      "viewDetails": "View Details",
-      "playNow": "Play Now",
-      "projects": {
-        "betdown_duel": {
-          "title": "BETDOWN: DUEL & BET",
-          "description": "A Western-style micro battle + betting hybrid. Bawky Studio’s main project"
-        },
-        "fataldraw": {
-          "title": "BETDOWN: FATALDRAW",
-          "description": "Shoot your risk and settle your fate in the Western world of bets"
-        }
+  "meta": {
+    "title": "CHICKEN WIND | Indie game studio",
+    "description": "An indie game studio run by two chickens. We made LOADED, a bullet-building roguelike set in the Old West, and Kalivra, a game balance tool."
+  },
+  "nav": {
+    "menu": "Menu",
+    "home": "CHICKEN WIND home",
+    "loaded": "LOADED",
+    "team": "Team",
+    "devlog": "Devlog",
+    "tools": "Tools",
+    "events": "Events",
+    "language": "한국어",
+    "youtube": "YouTube"
+  },
+  "home": {
+    "title": [
+      "Two chickens",
+      "making games"
+    ],
+    "intro": "CHICKEN WIND is an indie game studio run by Bawky and Chicken_Triceps.",
+    "teamLink": "Meet the chickens",
+    "loadedLink": "More about LOADED",
+    "youtube": "We post development videos on YouTube.",
+    "youtubeLink": "DevBawky channel"
+  },
+  "team": {
+    "title": "The chickens",
+    "description": "Meet Bawky and Chicken_Triceps, the two chickens behind CHICKEN WIND.",
+    "members": {
+      "bawky": {
+        "role": "Game design, programming",
+        "quote": "Exploring fun with an edge"
+      },
+      "triceps": {
+        "role": "Game art",
+        "quote": "No Excuses"
       }
-    },
-    "events": {
-      "title": "COMMUNITY EVENTS",
-      "intro": "Check out Bawky Studio's interactive experimental events!<br>Where data meets play and your choices become statistics.",
-      "back": "← Back to Main",
-      "cards": {
-        "avg-number": {
-          "title": "Guess the Average",
-          "desc": "Two winners will be decided in one event.<br>1: The player <strong>closest to the overall average</strong><br>2: The player who picked the <strong>lowest unique number</strong><br>Both results are automatically calculated and revealed to everyone.",
-          "status": "active",
-          "link": "/events/avg-number",
-          "image": "/images/event-average.png"
-        },
-        "quickdraw": {
-          "title": "QUICKDRAW DEMO CHAMPIONSHIP (QDC)",
-          "desc": "Become the ultimate QUICKDRAW champion!",
-          "status": "upcoming",
-          "link": "#",
-          "image": "/images/event-qdc.png"
-        },
-        "mystery": {
-          "title": "Mystery",
-          "desc": "Stay tuned for the next experimental event!",
-          "status": "upcoming",
-          "link": "#",
-          "image": "/images/event-mystery.png"
-        }
-      },
-      "avg-number": {
-      "title": "Guess the Average",
-      "description": "The participant whose number is closest to the overall average,<br>and the one who chose the smallest unique number<br>will be officially recorded in the Bawky Studio archives.",
-      "timer": {
-        "label": "Time remaining until event ends",
-        "ended": "The event has ended."
-      },
-      "eventEnded": {
-        "title": "Result"
-      },
-      "guidelines": {
-        "title": "📢 Before You Participate",
-        "rules": [
-          "Each IP address can participate only once.",
-          "Valid number range: 1 - 100,000.",
-          "Once you click 'Submit', your entry will be finalized immediately.",
-          "If your YouTube ID is entered incorrectly, your record may not be saved."
-        ]
-        },
-        "form": {
-          "youtubePlaceholder": "YouTube ID (@xxxx)",
-          "numberPlaceholder": "Enter your number (1–100000)",
-          "submit": "Submit",
-          "submitting": "Submitting...",
-          "back": "← Back to Event List"
-        },
-        "errors": {
-          "missingYoutube": "Please enter your YouTube ID (@xxxx).",
-          "invalidYoutube": "Invalid YouTube ID format. It must start with '@'.",
-          "missingNumber": "Please enter a number.",
-          "notNumber": "Only numeric values are allowed.",
-          "outOfRange": "Your number must be between 1 and 100000.",
-          "serverError": "A server error has occurred."
-        },
-        "success": {
-          "message": "Your entry has been submitted successfully!"
-        },
-        "results": {
-          "overallAverage": {
-            "label": "Total Average",
-            "value": "25,713.81"
+    }
+  },
+  "games": {
+    "keyArtAlt": "A red-haired gunslinger seen from behind, revolver drawn, in a Western town at sunset",
+    "team": "Made by",
+    "fun": "What makes it fun",
+    "items": {
+      "loaded": {
+        "headline": "A bullet-building roguelike set in the Old West",
+        "description": "A bullet-building roguelike set in the Old West.",
+        "about": "Load a revolver one bullet at a time, pull the trigger, and they fire in the order you loaded them. Swap the order and the enemy who survived last time goes down.",
+        "facts": [
+          {
+            "title": "Genre",
+            "text": "Turn-based, bullet-building roguelike"
           },
-          "labels": {
-            "participantId": "Participant ID",
-            "submittedNumber": "Submitted Number",
-            "note": "Note"
+          {
+            "title": "Setting",
+            "text": "The Old West"
           },
-          "avgClosest": {
-            "title": "Closest Average",
-            "username": "@bookarena-iv1wg",
-            "number": "25,624",
-            "description": "Only 89 away from the average"
+          {
+            "title": "Bullets",
+            "text": "71, in four tiers from Common to Legendary"
           },
-          "lowestUnique": {
-            "title": "Smallest Unique",
-            "username": "@user-asdfghjklzxcvbn",
-            "number": "2",
-            "description": "Really Small"
+          {
+            "title": "Made by",
+            "text": "Bawky, Chicken_Triceps"
+          }
+        ],
+        "fun": [
+          {
+            "title": "Change the order, change the result",
+            "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
+          },
+          {
+            "title": "One more bullet, or fire now?",
+            "text": "Every bullet you load gives the enemies a turn. Hold your nerve, fill all six chambers, and they all fire in a single turn."
+          },
+          {
+            "title": "Knock their attacks back",
+            "text": "On the enemies’ turn, time your parry. Even a falling bomb goes back to where it was thrown from."
+          }
+        ],
+        "clips": {
+          "harvest": {
+            "title": "Harvest",
+            "text": "A reaper cuts down one enemy after another, and the screen reddens with each cut."
+          },
+          "gambit": {
+            "title": "Gambit",
+            "text": "Twelve cards fan out and fly at once. The gold ones are critical hits."
+          },
+          "jackpot": {
+            "title": "Jackpot",
+            "text": "Every shot spins the slots. 777 wins."
+          },
+          "clone": {
+            "title": "Clone",
+            "text": "Copies the bullet you just fired as a hologram."
+          },
+          "finale": {
+            "title": "Finale",
+            "text": "When it triggers, a gold ring bursts out and a bullet fires again."
+          },
+          "parry": {
+            "title": "Parry",
+            "text": "Knock a falling bomb back at whoever threw it."
           }
         }
       }
-    },
-    "about": {
-      "heroTitle": "ABOUT US",
-      "intro": {
-        "text": "<strong>Bawky Studio</strong> is a small team with a big love for making games that hit differently. We believe that <accent>humor</accent> and <accent>personality</accent> are what make a game truly shine."
-      },
-      "philosophy": {
-        "title": "⚡ Philosophy",
-        "text": "We craft games that make players laugh, shout, and question everything. If it’s weird but fun. that’s our territory."
-      },
-      "focus": {
-        "title": "🎮 Focus",
-        "text": "Multiplayer, mind games, and experimental systems that make every session unpredictable. just how we like it."
-      },
-      "identity": {
-        "title": "🐔 MOTTO",
-        "text": "Make game development fun!"
-      },
-      "team": {
-        "title": "MEMBERS",
-        "BawkZilla": "Opportunities are made, not given",
-        "Hyuki": "My future self is cheering for who i am today",
-        "Triceps": "No Excuses",
-        "Ika": "Communication, Compromise, Consideration",
-        "LittleBread": "I am bread"
-      },
-      "promise": {
-        "title": "OUR PROMISE",
-        "text": "“We create games that are as fun to make as they are to play”"
-      },
-      "join": {
-        "title": "JOIN OUR TEAM",
-        "text": "We're always on the lookout for developers, artists, and weird minds who love making unconventional games. If you think you’d fit right in, we’d love to hear from you.",
-        "button": "APPLY NOW →"
-      },
-      "back": "← Back to Home"
-    },
-    "teams":{
-      "title": "<h2>Thanks for applying!<br>Hover over each role to see more details.</h2><br><strong>Recruitment is currently closed."
-    },
-    "programs": {
-      "title": "PROGRAMS",
-      "description": "Download tools and utilities developed by Bawky Studio.<br />These programs are designed to enhance your workflow and creative process.",
-      "download": "Download",
-      "version": "Version",
-      "platforms": "Platforms",
-      "viewOnGitHub": "View on GitHub",
-      "empty": "No programs available at the moment. Check back soon!",
-      "comingSoon": {
-        "title": "MORE PROGRAMS COMING SOON",
-        "description": "We're constantly working on new tools and utilities.<br />Stay tuned for exciting updates!"
-      },
-      "items": {
-        "kalivra": {
-          "title": "Kalivra",
-          "description": "Kalivra is an open-source game balance analysis and simulation tool.<br />It lets you experiment with and analyze complex game balance data in a GUI environment,<br />enabling explainable, data-driven balancing rather than guesswork.",
-          "version": "1.0.1",
-          "platforms": "Windows (Mac & Linux coming soon)"
-        }
-      }
     }
+  },
+  "devlog": {
+    "title": "Devlog",
+    "description": "Notes from CHICKEN WIND on making our games and tools.",
+    "empty": "No posts yet.",
+    "koreanOnly": "Posts are written in Korean only.",
+    "all": "See all",
+    "everything": "All",
+    "etc": "Other",
+    "filter": "Filter by project",
+    "back": "All posts",
+    "projectTitle": "{project} devlog",
+    "readTime": "{minutes} min read",
+    "contents": "Contents",
+    "newer": "Next post",
+    "older": "Previous post",
+    "write": "Write a post",
+    "edit": "Edit post",
+    "editor": {
+      "title": "Title",
+      "project": "Project",
+      "author": "Author",
+      "date": "Date",
+      "body": "Text",
+      "placeholder": "Write here. You can paste or drop in images. A YouTube address on its own line becomes a video.",
+      "heading": "Heading",
+      "bold": "Bold",
+      "list": "List",
+      "code": "Code",
+      "image": "Add image",
+      "preview": "Preview",
+      "continue": "Keep writing",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteAsk": "Delete this post?",
+      "deleteYes": "Delete",
+      "deleteNo": "Keep it",
+      "saveError": "Couldn’t save. Check that the dev server is running.",
+      "deleteError": "Couldn’t delete. Check that the dev server is running.",
+      "imageError": "Couldn’t add the image. PNG, JPG, WebP and GIF files work."
+    }
+  },
+  "events": {
+    "title": "Events",
+    "intro": "Things we’ve run with viewers of our YouTube channel.",
+    "closed": "Finished",
+    "upcoming": "In the works",
+    "average": {
+      "title": "Guess the Average",
+      "period": "October 27 to November 2, 2025",
+      "summary": "Everyone sent in one number from 1 to 100,000. We picked the person closest to the average, and the person with the lowest number nobody else had chosen.",
+      "averageLabel": "Overall average",
+      "closest": "Closest to the average",
+      "closestNote": "{diff} away from the average",
+      "lowest": "Lowest unique number",
+      "video": "Results video",
+      "link": "See the results",
+      "back": "All events"
+    },
+    "qdc": {
+      "title": "QUICKDRAW DEMO CHAMPIONSHIP",
+      "summary": "A tournament on the QUICKDRAW demo. We’ll post the date on YouTube once it’s set."
+    }
+  },
+  "tools": {
+    "title": "Kalivra",
+    "lead": "A game balance tool that graphs how combat power changes when you change the numbers.",
+    "download": "Download",
+    "source": "Source on GitHub",
+    "screenshotAlt": "The Kalivra window: unit stats on the left, combat power by level in the middle, item effects on the right",
+    "features": {
+      "graph": {
+        "title": "Lay the old numbers over the new",
+        "text": "Save a snapshot, and the old values show as dotted lines next to the current ones on the same graph."
+      },
+      "stats": {
+        "title": "Type stats straight in",
+        "text": "Set a base value and a per-level gain for each unit. If you get one wrong, Ctrl + Z brings it back."
+      },
+      "effects": {
+        "title": "Give items conditions",
+        "text": "Build an effect like “65% chance to heal on hit”, then pick which units get it."
+      },
+      "log": {
+        "title": "See which unit is too strong",
+        "text": "The log tells you at what share of levels a unit is overpowered."
+      }
+    },
+    "moreTitle": "Also in there",
+    "more": [
+      "Monte Carlo simulation that runs a fight 10,000 times",
+      "A grid for editing many units at once",
+      "Export to JSON, CSV, C# and ScriptableObject",
+      "Direct export into a Unity or Unreal project folder"
+    ],
+    "downloadTitle": "Download Kalivra 1.0.1",
+    "downloadText": "Free, under the MIT license.",
+    "mac": "Apple Silicon"
+  },
+  "notFound": {
+    "title": "There’s no page here",
+    "text": "The address may have changed or been mistyped.",
+    "home": "Go to the homepage"
   }
-  
+}

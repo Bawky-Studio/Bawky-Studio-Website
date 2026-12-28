@@ -26,8 +26,9 @@ export default function middleware(request: NextRequest) {
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
-  // Delegate all other paths to next-intl middleware (locale handling)
-  //return intlMiddleware(request);
+  // Locale-prefixed pages go through next-intl so server components get the right language.
+  // Files and /games/<slug> browser games are left alone; any other address gets a language added.
+  if (!url.startsWith("/games/") && !url.includes(".")) return intlMiddleware(request);
 }
 
 export const config = {
