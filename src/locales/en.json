@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CHICKEN WIND | Indie game studio",
-    "description": "An indie game studio run by two chickens. We made LOADED, a bullet-building roguelike set in the Old West, and Kalivra, a game balance tool."
+    "title": "CHICKEN WIND",
+    "description": "CHICKEN WIND is an indie game studio. We make games where a single choice turns everything around."
   },
   "nav": {
     "menu": "Menu",
@@ -22,11 +22,11 @@
   },
   "home": {
     "title": [
-      "Two chickens",
-      "making games"
+      "Loaded with",
+      "sharp fun"
     ],
-    "intro": "CHICKEN WIND is an indie game studio run by Bawky and Chicken_Triceps.",
-    "teamLink": "Meet the chickens",
+    "intro": "We make games where a single choice turns everything around.",
+    "projectsLink": "See our projects",
     "loadedLink": "More about LOADED",
     "youtube": "We post development videos on YouTube.",
     "youtubeLink": "DevBawky channel"
@@ -49,7 +49,7 @@
     "title": "Projects",
     "lead": "The games CHICKEN WIND is making.",
     "more": "More about {title}",
-    "team": "Made by",
+    "team": "Developed by",
     "fun": "What makes it fun",
     "items": {
       "loaded": {
@@ -67,13 +67,13 @@
             "text": "The Old West"
           },
           {
-            "title": "Made by",
+            "title": "Developed by",
             "text": "Bawky, Chicken_Triceps"
           }
         ],
         "fun": {
           "title": "Combine bullets in the right order for outrageous synergy",
-          "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
+          "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, different result."
         },
         "clips": {
           "harvest": {
@@ -113,50 +113,30 @@
             "text": "FPS boss rush"
           },
           {
-            "title": "Made by",
+            "title": "Setting",
+            "text": "A simulation"
+          },
+          {
+            "title": "Developed by",
             "text": "Bawky"
           }
         ],
         "fun": {
           "title": "Turn every threat into an opening",
-          "text": "Land a parry and the gun in your hands is full again, ready to fire at once. During a fight, waiting or switching weapons won’t give you a single bullet."
+          "text": "Land a parry and you can reload your gun. Trade every threat for an opening!"
         },
         "clips": {
           "reload": {
             "title": "Parry to reload",
             "text": "Land a parry and electricity runs through the gun as it fills back up."
           },
-          "wallrun": {
-            "title": "Wall running",
-            "text": "You can keep shooting while you run along a wall."
+          "bossRush": {
+            "title": "Boss rush",
+            "text": "Nemoman, Ping Pong Man and Phantom each attack in their own way."
           },
           "weapons": {
             "title": "Custom guns",
             "text": "Swap the magazine, stock and sight, and compare the numbers."
-          },
-          "nemoman": {
-            "title": "Nemoman",
-            "text": "The first boss. He throws square spears and bombs, then leaps up and slams down."
-          },
-          "pingpong": {
-            "title": "Ping Pong Man",
-            "text": "The second boss. He bounces off walls and ceilings, and splits in two when his health runs low."
-          },
-          "counter": {
-            "title": "Return to sender",
-            "text": "Ping Pong Man fires five balls. Parry one and an electric orb flies back at him."
-          },
-          "phantom": {
-            "title": "Phantom",
-            "text": "The third boss. A mechanical swordsman who draws the blade from his back in an arena full of cherry blossoms."
-          },
-          "deflect": {
-            "title": "Bosses parry too",
-            "text": "When Phantom raises his guard, he knocks your bullets away with his sword. Then he sends a huge slash at you."
-          },
-          "moondance": {
-            "title": "Moonlit Dance",
-            "text": "Phantom vanishes and his doubles launch slashes one after another. Then the real one charges."
           }
         }
       }
