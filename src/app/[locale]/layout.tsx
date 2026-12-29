@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     description,
     openGraph: { title, description, siteName: "CHICKEN WIND", locale, type: "website", images: [{ url: "/images/og.jpg", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" },
-    icons: { icon: "/images/chicken-wind-mark.png", apple: "/images/chicken-wind-mark.png" },
+    // Browsers keep a tab icon by its address, so rename the file when the picture changes.
+    icons: { icon: { url: "/images/icon-wind.png", type: "image/png", sizes: "192x192" }, apple: "/images/apple-icon-wind.png" },
   };
 }
 

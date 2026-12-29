@@ -19,7 +19,7 @@ export default function Home() {
         <h1>{(t.raw("title") as string[]).map((line) => <GustLine key={line} text={line} />)}</h1>
         <div className="hero-intro">
           <p>{t("intro")}</p>
-          <Link href="/about">{t("teamLink")}</Link>
+          <Link href="/games" className="button">{t("projectsLink")}</Link>
         </div>
         <div className="hero-chickens" aria-hidden="true">
           {crew.map(({ key, image, size }) => (
