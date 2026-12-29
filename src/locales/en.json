@@ -58,28 +58,14 @@
             "text": "The Old West"
           },
           {
-            "title": "Bullets",
-            "text": "71, in four tiers from Common to Legendary"
-          },
-          {
             "title": "Made by",
             "text": "Bawky, Chicken_Triceps"
           }
         ],
-        "fun": [
-          {
-            "title": "Change the order, change the result",
-            "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
-          },
-          {
-            "title": "One more bullet, or fire now?",
-            "text": "Every bullet you load gives the enemies a turn. Hold your nerve, fill all six chambers, and they all fire in a single turn."
-          },
-          {
-            "title": "Knock their attacks back",
-            "text": "On the enemies’ turn, time your parry. Even a falling bomb goes back to where it was thrown from."
-          }
-        ],
+        "fun": {
+          "title": "Combine bullets in the right order for outrageous synergy",
+          "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
+        },
         "clips": {
           "harvest": {
             "title": "Harvest",

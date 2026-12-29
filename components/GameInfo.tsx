@@ -6,7 +6,6 @@ type Item = { title: string; text: string };
 export function GameInfo({ slug }: { slug: string }) {
   const t = useTranslations("games");
   const facts = t.raw(`items.${slug}.facts`) as Item[];
-  const fun = t.raw(`items.${slug}.fun`) as Item[];
   return (
     <div className="game-info">
       <dl>
@@ -19,14 +18,8 @@ export function GameInfo({ slug }: { slug: string }) {
       </dl>
       <section>
         <h3>{t("fun")}</h3>
-        <ul>
-          {fun.map(({ title, text }) => (
-            <li key={title}>
-              <h4>{title}</h4>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
+        <p className="game-fun">{t(`items.${slug}.fun.title`)}</p>
+        <p>{t(`items.${slug}.fun.text`)}</p>
       </section>
     </div>
   );
