@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { pageMeta } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
+import { PageHead } from "../../../../../components/PageHead";
 import { averageEvent } from "../averageEvent";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,12 +15,8 @@ export default function AvgNumberEventPage() {
   const t = useTranslations("events.average");
   const { average, closest, lowest, videoUrl } = averageEvent;
   return (
-    <div className="on-orange">
-      <h1 className="page-title">{t("title")}</h1>
-      <div className="event-lead">
-        <p>{t("summary")}</p>
-        <p className="event-meta">{t("period")}</p>
-      </div>
+    <div className="fill">
+      <PageHead title={t("title")} lead={<><p>{t("summary")}</p><p className="event-meta">{t("period")}</p></>} />
 
       <p className="number-label">{t("averageLabel")}</p>
       <p className="giant-number">{average}</p>
@@ -35,7 +32,7 @@ export default function AvgNumberEventPage() {
         </div>
       </dl>
 
-      <section className="event-video">
+      <section className="event-video ink">
         <h2>{t("video")}</h2>
         <iframe className="video" src={videoUrl} title={t("video")} allowFullScreen />
         <Link href="/events" className="back">{t("back")}</Link>

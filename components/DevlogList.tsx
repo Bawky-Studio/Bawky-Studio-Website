@@ -11,10 +11,10 @@ export function DevlogList({ posts }: { posts: Post[] }) {
   if (!posts.length) return <p className="posts-empty">{t("empty")}</p>;
   return (
     <ul className="posts">
-      {posts.map(({ slug, title, date, project }) => (
+      {posts.map(({ slug, title, lang, date, project }) => (
         <li key={slug}>
           <Link href={`/devlog/${slug}`}>
-            <strong>{title}</strong>
+            <strong lang={lang}>{title}</strong>
             <span>{projects[project] ?? t("etc")}<time dateTime={date}>{formatDate(date, locale)}</time></span>
           </Link>
         </li>

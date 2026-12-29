@@ -6,7 +6,8 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
-import { bodyFont } from "../fonts";
+import { themeScript } from "@/lib/theme";
+import { bodyFont, bodyFontJa, handFontJa } from "../fonts";
 import { Navbar } from "../../../components/Navbar";
 import { Footer } from "../../../components/Footer";
 
@@ -32,7 +33,8 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={bodyFont.variable}>
+    <html lang={locale} className={`${bodyFont.variable} ${bodyFontJa.variable} ${handFontJa.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <NextIntlClientProvider locale={locale} messages={await getMessages()}>
           <Navbar />

@@ -6,13 +6,19 @@
   "nav": {
     "menu": "Menu",
     "home": "CHICKEN WIND home",
-    "loaded": "LOADED",
+    "projects": "Projects",
     "team": "Team",
     "devlog": "Devlog",
     "tools": "Tools",
     "events": "Events",
-    "language": "한국어",
+    "language": "Language",
     "youtube": "YouTube"
+  },
+  "theme": {
+    "label": "Color mode",
+    "light": "Light mode",
+    "system": "System setting",
+    "dark": "Dark mode"
   },
   "home": {
     "title": [
@@ -40,11 +46,14 @@
     }
   },
   "games": {
-    "keyArtAlt": "A red-haired gunslinger seen from behind, revolver drawn, in a Western town at sunset",
+    "title": "Projects",
+    "lead": "The games CHICKEN WIND is making.",
+    "more": "More about {title}",
     "team": "Made by",
     "fun": "What makes it fun",
     "items": {
       "loaded": {
+        "artAlt": "A red-haired gunslinger seen from behind, revolver drawn, in a Western town at sunset",
         "headline": "A bullet-building roguelike set in the Old West",
         "description": "A bullet-building roguelike set in the Old West.",
         "about": "Load a revolver one bullet at a time, pull the trigger, and they fire in the order you loaded them. Swap the order and the enemy who survived last time goes down.",
@@ -58,28 +67,14 @@
             "text": "The Old West"
           },
           {
-            "title": "Bullets",
-            "text": "71, in four tiers from Common to Legendary"
-          },
-          {
             "title": "Made by",
             "text": "Bawky, Chicken_Triceps"
           }
         ],
-        "fun": [
-          {
-            "title": "Change the order, change the result",
-            "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
-          },
-          {
-            "title": "One more bullet, or fire now?",
-            "text": "Every bullet you load gives the enemies a turn. Hold your nerve, fill all six chambers, and they all fire in a single turn."
-          },
-          {
-            "title": "Knock their attacks back",
-            "text": "On the enemies’ turn, time your parry. Even a falling bomb goes back to where it was thrown from."
-          }
-        ],
+        "fun": {
+          "title": "Combine bullets in the right order for outrageous synergy",
+          "text": "Lead with a bullet that leaves a mark, then follow with one that hits marked enemies harder. Same bullets, different order, and the enemy who survived last time goes down."
+        },
         "clips": {
           "harvest": {
             "title": "Harvest",
@@ -106,6 +101,64 @@
             "text": "Knock a falling bomb back at whoever threw it."
           }
         }
+      },
+      "parrage": {
+        "artAlt": "Three guns mounted on a wall beside the PARRAGE: PARRY TO RELOAD logo",
+        "headline": "An FPS boss rush where you parry to reload",
+        "description": "An FPS boss rush where parrying a boss’s attack with your gun refills your ammo.",
+        "about": "There is no reload button. When you run dry, you have to knock a boss’s attack away with your gun before you can shoot again. We’re building it one boss at a time.",
+        "facts": [
+          {
+            "title": "Genre",
+            "text": "FPS boss rush"
+          },
+          {
+            "title": "Made by",
+            "text": "Bawky"
+          }
+        ],
+        "fun": {
+          "title": "Turn every threat into an opening",
+          "text": "Land a parry and the gun in your hands is full again, ready to fire at once. During a fight, waiting or switching weapons won’t give you a single bullet."
+        },
+        "clips": {
+          "reload": {
+            "title": "Parry to reload",
+            "text": "Land a parry and electricity runs through the gun as it fills back up."
+          },
+          "wallrun": {
+            "title": "Wall running",
+            "text": "You can keep shooting while you run along a wall."
+          },
+          "weapons": {
+            "title": "Custom guns",
+            "text": "Swap the magazine, stock and sight, and compare the numbers."
+          },
+          "nemoman": {
+            "title": "Nemoman",
+            "text": "The first boss. He throws square spears and bombs, then leaps up and slams down."
+          },
+          "pingpong": {
+            "title": "Ping Pong Man",
+            "text": "The second boss. He bounces off walls and ceilings, and splits in two when his health runs low."
+          },
+          "counter": {
+            "title": "Return to sender",
+            "text": "Ping Pong Man fires five balls. Parry one and an electric orb flies back at him."
+          },
+          "phantom": {
+            "title": "Phantom",
+            "text": "The third boss. A mechanical swordsman who draws the blade from his back in an arena full of cherry blossoms."
+          },
+          "deflect": {
+            "title": "Bosses parry too",
+            "text": "When Phantom raises his guard, he knocks your bullets away with his sword. Then he sends a huge slash at you."
+          },
+          "moondance": {
+            "title": "Moonlit Dance",
+            "text": "Phantom vanishes and his doubles launch slashes one after another. Then the real one charges."
+          }
+        }
       }
     }
   },
@@ -113,11 +166,12 @@
     "title": "Devlog",
     "description": "Notes from CHICKEN WIND on making our games and tools.",
     "empty": "No posts yet.",
-    "koreanOnly": "Posts are written in Korean only.",
+    "koreanOnly": "This post is only in Korean for now.",
+    "someKorean": "Posts without an English version are shown in Korean.",
     "all": "See all",
     "everything": "All",
     "etc": "Other",
-    "filter": "Filter by project",
+    "filter": "Filter by category",
     "back": "All posts",
     "projectTitle": "{project} devlog",
     "readTime": "{minutes} min read",
@@ -127,8 +181,11 @@
     "write": "Write a post",
     "edit": "Edit post",
     "editor": {
+      "language": "Post language",
+      "translationHelp": "You can leave a translation empty. The date, category and author come from the Korean post.",
+      "translationHalf": "To save, fill in both the title and text of the {language} version, or leave both empty.",
       "title": "Title",
-      "project": "Project",
+      "project": "Category",
       "author": "Author",
       "date": "Date",
       "body": "Text",
@@ -169,8 +226,8 @@
       "back": "All events"
     },
     "qdc": {
-      "title": "QUICKDRAW DEMO CHAMPIONSHIP",
-      "summary": "A tournament on the QUICKDRAW demo. We’ll post the date on YouTube once it’s set."
+      "title": "PARRAGE DEMO CHAMPIONSHIP",
+      "summary": "A tournament for the fastest clear time in the PARRAGE demo.\nWe’ll set a date once 10 bosses are in the game."
     }
   },
   "tools": {

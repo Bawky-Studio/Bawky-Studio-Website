@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { pageMeta } from "@/lib/site";
+import { PageHead } from "../../../../components/PageHead";
 
 const repo = "https://github.com/DevBawky/Kalivra";
 const release = `${repo}/releases/download/v1.0.1`;
@@ -26,33 +27,35 @@ export default function ProgramsPage() {
     { name: "Linux", file: "Linux_Kalivra-1.0.1.AppImage", detail: ".AppImage" },
   ];
   return (
-    <div className="tool on-tool">
-      <div className="tool-intro">
-        <h1>{t("title")}</h1>
-        <p className="page-lead">{t("lead")}</p>
+    <div>
+      <PageHead title={t("title")} lead={<>
+        <p>{t("lead")}</p>
         <p className="tool-actions">
           <a href="#downloads" className="button">{t("download")}</a>
           <a href={repo} target="_blank" rel="noopener noreferrer">{t("source")}</a>
         </p>
-      </div>
-      <Image className="tool-screen" src="/images/programs/kalivra-screenshot.png" alt={t("screenshotAlt")} width={1920} height={1040} sizes="(max-width: 1280px) 100vw, 1200px" priority />
+      </>} />
 
-      <div className="tool-features">
-        {features.map(({ key, width, height }) => (
-          <section key={key} className={`feature-${key}`}>
-            <div>
-              <h2>{t(`features.${key}.title`)}</h2>
-              <p>{t(`features.${key}.text`)}</p>
-            </div>
-            <Image src={`/images/programs/kalivra-${key}.png`} alt="" width={width} height={height} />
-          </section>
-        ))}
+      <div className="tool-stage ink">
+        <Image className="tool-screen" src="/images/programs/kalivra-screenshot.png" alt={t("screenshotAlt")} width={1920} height={1040} sizes="(max-width: 1280px) 100vw, 1200px" priority />
+
+        <div className="tool-features">
+          {features.map(({ key, width, height }) => (
+            <section key={key} className={`feature-${key}`}>
+              <div>
+                <h2>{t(`features.${key}.title`)}</h2>
+                <p>{t(`features.${key}.text`)}</p>
+              </div>
+              <Image src={`/images/programs/kalivra-${key}.png`} alt="" width={width} height={height} />
+            </section>
+          ))}
       </div>
 
       <section className="tool-more">
         <h2>{t("moreTitle")}</h2>
         <ul>{(t.raw("more") as string[]).map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
+      </div>
 
       <section id="downloads" className="downloads">
         <h2>{t("downloadTitle")}</h2>

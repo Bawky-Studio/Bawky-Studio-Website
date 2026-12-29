@@ -6,7 +6,7 @@ import { games } from "./[locale]/games/_data/gameData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; lastModified?: string }[] = [
-    ...["/main", "/devlog", "/about", "/programs", "/events", "/events/avg-number"].map((path) => ({ path })),
+    ...["/main", "/games", "/devlog", "/about", "/programs", "/events", "/events/avg-number"].map((path) => ({ path })),
     ...Object.keys(games).map((slug) => ({ path: `/games/${slug}` })),
     ...getPosts().map(({ slug, date }) => ({ path: `/devlog/${slug}`, lastModified: date })),
   ];

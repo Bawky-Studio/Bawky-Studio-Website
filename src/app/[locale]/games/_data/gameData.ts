@@ -14,4 +14,21 @@ export const games: Record<string, GameData> = {
       { key: "parry", src: "/images/devlog/combat-parry.mp4" },
     ],
   },
+  parrage: {
+    title: "PARRAGE: PARRY TO RELOAD",
+    image: "/images/parrage-key-art.jpg",
+    team: ["Bawky"],
+    clips: [
+      { key: "reload", src: "/images/parrage/reload.mp4" },
+      { key: "wallrun", src: "/images/parrage/wallrun.mp4" },
+      { key: "weapons", src: "/images/parrage/weapons.jpg" },
+      { key: "nemoman", src: "/images/parrage/nemoman.jpg" },
+      { key: "pingpong", src: "/images/parrage/pingpong.mp4" },
+      { key: "counter", src: "/images/parrage/counter.jpg" },
+      { key: "phantom", src: "/images/parrage/phantom.mp4" },
+      { key: "deflect", src: "/images/parrage/deflect.mp4" },
+      { key: "moondance", src: "/images/parrage/moondance.mp4" },
+    ],
+    trailerUrl: "https://www.youtube.com/embed/z6oTe6d9yy8",
+  },
 };
