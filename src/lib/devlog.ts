@@ -2,7 +2,7 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import { headers } from "next/headers";
-import { projects, type Post, type PostFields, type Project } from "./devlogTypes";
+import { projects, translationLocales, type Post, type PostFields, type Project, type Translation, type TranslationLocale } from "./devlogTypes";
 
 /** Posts are Markdown files, so publishing one is the same as deploying the site. */
 const postDir = path.join(process.cwd(), "content", "devlog");
@@ -18,27 +18,48 @@ const imageTypes: Record<string, string> = {
 
 const isProject = (value: string): value is Project => Object.hasOwn(projects, value);
 const postPath = (slug: string) => path.join(postDir, `${slug}.md`);
+/** A translation of a post. Only its title and text are used; the rest comes from the post. */
+const translationPath = (slug: string, locale: TranslationLocale) => path.join(postDir, `${slug}.${locale}.md`);
 
-function parse(slug: string, source: string): Post {
+function parse(source: string) {
   const [, head = "", body = source] = source.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) ?? [];
   const fields: Record<string, string> = {};
   for (const line of head.split("\n")) {
     const colon = line.indexOf(":");
     if (colon > 0) fields[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
   }
+  return { fields, body: body.trim() };
+}
+
+function readTranslation(slug: string, locale: TranslationLocale, title: string): Translation | undefined {
+  const file = translationPath(slug, locale);
+  if (!fs.existsSync(file)) return undefined;
+  const { fields, body } = parse(fs.readFileSync(file, "utf-8"));
+  return body ? { title: fields.title || title, body } : undefined;
+}
+
+function readPost(slug: string): Post {
+  const { fields, body } = parse(fs.readFileSync(postPath(slug), "utf-8"));
+  const title = fields.title || slug;
   return {
     slug,
-    title: fields.title || slug,
+    title,
+    lang: /[가-힣]/.test(title + body) ? "ko" : "en",
     date: isDate(fields.date) ? fields.date : `${slug.slice(0, 4)}-${slug.slice(4, 6)}-${slug.slice(6, 8)}`,
     project: isProject(fields.project ?? "") ? (fields.project as Project) : "etc",
     author: fields.author ?? "",
-    body: body.trim(),
+    body,
+    ...Object.fromEntries(translationLocales.map((locale) => [locale, readTranslation(slug, locale, title)])),
   };
 }
 
-export function getPost(slug: string): Post | null {
+/** With a locale, a post that has a translation in that language comes back translated. */
+export function getPost(slug: string, locale?: string): Post | null {
   if (!slugPattern.test(slug) || !fs.existsSync(postPath(slug))) return null;
-  return parse(slug, fs.readFileSync(postPath(slug), "utf-8"));
+  const post = readPost(slug);
+  const lang = translationLocales.find((key) => key === locale);
+  const translation = lang && post[lang];
+  return translation ? { ...post, ...translation, lang } : post;
 }
 
 function slugs() {
@@ -47,9 +68,9 @@ function slugs() {
 }
 
 /** Newest first. */
-export function getPosts(project?: string): Post[] {
+export function getPosts(locale?: string, project?: string): Post[] {
   return slugs()
-    .map((slug) => getPost(slug)!)
+    .map((slug) => getPost(slug, locale)!)
     .filter((post) => !project || post.project === project)
     .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug, "en", { numeric: true }));
 }
@@ -78,17 +99,26 @@ function isDate(value: unknown): value is string {
 
 const oneLine = (value: unknown) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
 
-/** Returns null if a required field is missing or malformed. */
+const longText = (value: unknown) => (typeof value === "string" ? value.replace(/\r\n/g, "\n").trim() : "");
+
+/** Returns null if a required field is missing or malformed. Each translation needs both its title and text, or neither. */
 export function readFields(input: Record<string, unknown>): PostFields | null {
   const title = oneLine(input.title);
   const project = oneLine(input.project);
-  const body = typeof input.body === "string" ? input.body.replace(/\r\n/g, "\n").trim() : "";
+  const body = longText(input.body);
+  const translations: Partial<Record<TranslationLocale, Translation>> = {};
+  for (const locale of translationLocales) {
+    const given = (input[locale] ?? {}) as Record<string, unknown>;
+    const translation: Translation = { title: oneLine(given.title), body: longText(given.body) };
+    if (!translation.title !== !translation.body) return null;
+    if (translation.title) translations[locale] = translation;
+  }
   if (!title || !body || !isDate(input.date) || !isProject(project)) return null;
-  return { title, body, project, date: input.date, author: oneLine(input.author) };
+  return { title, body, project, date: input.date, author: oneLine(input.author), ...translations };
 }
 
 /** Saves over an existing post, or creates one when there is no slug. */
-export function savePost({ title, date, project, author, body }: PostFields, slug?: string) {
+export function savePost({ title, date, project, author, body, ...translations }: PostFields, slug?: string) {
   if (!slug) {
     const day = date.replaceAll("-", "");
     const used = slugs().filter((name) => name.startsWith(`${day}-`)).map((name) => Number(name.slice(9)));
@@ -96,11 +126,17 @@ export function savePost({ title, date, project, author, body }: PostFields, slu
   }
   fs.mkdirSync(postDir, { recursive: true });
   fs.writeFileSync(postPath(slug), `---\ntitle: ${title}\ndate: ${date}\nproject: ${project}\nauthor: ${author}\n---\n\n${body}\n`);
+  for (const locale of translationLocales) {
+    const translation = translations[locale];
+    if (translation) fs.writeFileSync(translationPath(slug, locale), `---\ntitle: ${translation.title}\n---\n\n${translation.body}\n`);
+    else fs.rmSync(translationPath(slug, locale), { force: true });
+  }
   return slug;
 }
 
 export function deletePost(slug: string) {
   fs.rmSync(postPath(slug));
+  for (const locale of translationLocales) fs.rmSync(translationPath(slug, locale), { force: true });
 }
 
 /** Returns the public URL, or null if the file is not a supported image type. */

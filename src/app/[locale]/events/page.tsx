@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { pageMeta } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
+import { PageHead } from "../../../../components/PageHead";
 import { averageEvent } from "./averageEvent";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,8 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function EventsPage() {
   const t = useTranslations("events");
   return (
-    <div className="on-orange">
-      <h1 className="page-title">{t("title")}</h1>
+    <div>
+      <PageHead title={t("title")} lead={t("intro")} />
 
       <article className="event">
         <p className="giant-number"><span className="sr-only">{t("average.averageLabel")} </span>{averageEvent.average}</p>
@@ -33,7 +34,7 @@ export default function EventsPage() {
           <h2>{t("qdc.title")}</h2>
           <div>
             <p className="event-meta">{t("upcoming")}</p>
-            <p>{t("qdc.summary")}</p>
+            <p className="whitespace-pre-line">{t("qdc.summary")}</p>
           </div>
         </div>
       </article>

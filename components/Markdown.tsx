@@ -67,7 +67,7 @@ function blocks(lines: string[], top = false) {
       const items = take((next) => {
         const match = next.match(listItem);
         return !!match && (match[1] !== undefined) === ordered;
-      }).map((next, n) => <li key={n}>{inline(next.match(listItem)![2])}</li>);
+      }).map((next, n) => <li key={n}>{sentences([next.match(listItem)![2]])}</li>);
       out.push(ordered ? <ol key={key} start={Number(item[1])}>{items}</ol> : <ul key={key}>{items}</ul>);
     } else if (video) {
       i++;
@@ -75,8 +75,25 @@ function blocks(lines: string[], top = false) {
     } else {
       i++;
       const text = [line, ...take((next) => !!next.trim() && !startsBlock(next))];
-      out.push(<p key={key}>{text.map((part, n) => <Fragment key={n}>{n > 0 && <br />}{inline(part)}</Fragment>)}</p>);
+      out.push(<p key={key}>{sentences(text)}</p>);
     }
+  }
+  return out;
+}
+
+/** Starts a new line after every Korean sentence that ends in "다.", as well as where the writer pressed Enter. */
+function sentences(lines: string[]) {
+  return lines.flatMap(splitSentences).map((part, n) => <Fragment key={n}>{n > 0 && <br />}{inline(part)}</Fragment>);
+}
+
+function splitSentences(line: string) {
+  const out = [""];
+  for (const piece of line.split(/(?<=다\.[*"'”’)]*)\s+/)) {
+    const last = out[out.length - 1];
+    // Bold, italics or code that runs over several sentences has to stay in one piece.
+    const open = (last.match(/\*\*/g)?.length ?? 0) % 2 || (last.replaceAll("**", "").match(/[*`]/g)?.length ?? 0) % 2;
+    if (!last || open) out[out.length - 1] = last ? `${last} ${piece}` : piece;
+    else out.push(piece);
   }
   return out;
 }

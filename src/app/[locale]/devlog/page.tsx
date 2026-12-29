@@ -3,12 +3,12 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { canWrite, getPosts } from "@/lib/devlog";
-import { excerpt, firstImage, isClip, postLang } from "@/lib/devlogText";
+import { excerpt, firstImage, isClip } from "@/lib/devlogText";
 import { projectKeys, projects } from "@/lib/devlogTypes";
 import { Clip } from "../../../../components/Clip";
 import { crew } from "../../../../components/Crew";
 import { DevlogMeta } from "../../../../components/DevlogMeta";
-import { Gust, GustLine } from "../../../../components/Gust";
+import { PageHead } from "../../../../components/PageHead";
 
 type Props = { searchParams: Promise<{ project?: string }> };
 
@@ -28,26 +28,22 @@ export default async function DevlogPage({ searchParams }: Props) {
   const t = await getTranslations();
   const project = await findProject(searchParams);
   const name = (key: (typeof projectKeys)[number]) => projects[key] ?? t("devlog.etc");
-  const all = getPosts();
+  const locale = await getLocale();
+  const all = getPosts(locale);
   const posts = project ? all.filter((post) => post.project === project) : all;
   const count = (key: string) => all.filter((post) => post.project === key).length;
   const tabs = projectKeys.filter((key) => key === project || count(key) > 0);
-  const koreanOnly = (await getLocale()) === "en" && posts.some((post) => postLang(post) === "ko");
+  const koreanOnly = locale !== "ko" && posts.some((post) => post.lang === "ko");
 
   return (
-    <div className="on-green board">
-      <Gust className="board-top">
-        <div>
-          <h1><GustLine text={t("devlog.title")} /></h1>
-          <p>{t("devlog.description")}</p>
-          {koreanOnly && <p>{t("devlog.koreanOnly")}</p>}
-        </div>
+    <div className="board">
+      <PageHead title={t("devlog.title")} lead={<><p>{t("devlog.description")}</p>{koreanOnly && <p>{t("devlog.someKorean")}</p>}</>}>
         <div className="board-chickens" aria-hidden="true">
           {crew.map(({ key, image, size }) => (
             <Image key={key} className={`board-${key}`} data-gust src={image} alt="" width={size[0]} height={size[1]} sizes="320px" priority />
           ))}
         </div>
-      </Gust>
+      </PageHead>
 
       <div className="board-bar">
         <nav className="tabs" aria-label={t("devlog.filter")}>
@@ -73,8 +69,8 @@ export default async function DevlogPage({ searchParams }: Props) {
                 : <img src={image} alt="" loading="lazy" />)}
               <div>
                 {!project && <p className="article-project">{name(post.project)}</p>}
-                <h2><Link href={`/devlog/${post.slug}`}>{post.title}</Link></h2>
-                <p className="article-excerpt">{excerpt(post)}</p>
+                <h2 lang={post.lang}><Link href={`/devlog/${post.slug}`}>{post.title}</Link></h2>
+                <p className="article-excerpt" lang={post.lang}>{excerpt(post)}</p>
                 <DevlogMeta post={post} />
               </div>
             </li>

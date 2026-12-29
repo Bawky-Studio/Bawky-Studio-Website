@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /**
- * For addresses outside /ko and /en, such as a missing file. Pages inside them use [locale]/not-found.tsx.
+ * For addresses outside /ko, /en and /ja, such as a missing file. Pages inside them use [locale]/not-found.tsx.
  * Styled inline because the site's CSS is not loaded out here.
  */
 export default function NotFound() {

@@ -85,13 +85,16 @@ export function Gust({ className, children }: { className?: string; children: Re
   return <section ref={root} className={className}>{children}</section>;
 }
 
-/** Splits a line into letters the gust can move, without changing what screen readers hear. */
+/**
+ * Splits a line into letters the gust can move, without changing what screen readers hear.
+ * Lines break at spaces, or in Japanese at the \u200b marks in the text.
+ */
 export function GustLine({ text }: { text: string }) {
   return (
     <span className="gust-line">
       <span className="sr-only">{text} </span>
       <span aria-hidden="true">
-        {text.split(" ").map((word, w) => (
+        {text.split(/[ \u200b]/).map((word, w) => (
           <span key={w} className="gust-word">
             {[...word].map((letter, i) => <span key={i} data-gust>{letter}</span>)}
           </span>

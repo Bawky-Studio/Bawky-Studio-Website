@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { canWrite, getPost, getPosts } from "@/lib/devlog";
-import { excerpt, firstImage, posterOf, postLang } from "@/lib/devlogText";
+import { excerpt, firstImage, posterOf } from "@/lib/devlogText";
 import { projects } from "@/lib/devlogTypes";
 import { crew } from "../../../../../components/Crew";
 import { DevlogMeta } from "../../../../../components/DevlogMeta";
@@ -13,7 +13,8 @@ import { Markdown, headings } from "../../../../../components/Markdown";
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const { locale, slug } = await params;
+  const post = getPost(slug, locale);
   if (!post) return {};
   const title = `${post.title} | CHICKEN WIND`;
   const description = excerpt(post);
@@ -25,16 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DevlogPostPage({ params }: Props) {
-  const { slug } = await params;
-  const post = getPost(slug);
+  const { locale, slug } = await params;
+  const post = getPost(slug, locale);
   if (!post) notFound();
   const t = await getTranslations("devlog");
-  // Posts are written in one language and shown on both the Korean and English site.
-  const lang = postLang(post);
-  const koreanOnly = lang === "ko" && (await getLocale()) === "en";
+  // A post without a translation is shown in Korean on the other sites too.
+  const { lang } = post;
+  const koreanOnly = lang === "ko" && locale !== "ko";
   const writer = crew.find(({ name }) => name === post.author);
   const contents = headings(post.body);
-  const siblings = getPosts(post.project);
+  const siblings = getPosts(locale, post.project);
   const at = siblings.findIndex((other) => other.slug === slug);
   const around = [
     { label: t("older"), post: siblings[at + 1] },
@@ -42,9 +43,10 @@ export default async function DevlogPostPage({ params }: Props) {
   ];
 
   return (
-    <article className="on-green post">
+    <article className="post">
       <header className="post-top">
-        <div>
+        <div className="wind-mark" aria-hidden="true" />
+        <div className="post-words">
           <Link href={`/devlog?project=${post.project}`}>{t("projectTitle", { project: projects[post.project] ?? t("etc") })}</Link>
           <h1 lang={lang}>{post.title}</h1>
           <DevlogMeta post={post} />
@@ -68,7 +70,7 @@ export default async function DevlogPostPage({ params }: Props) {
       <footer>
         <nav className="around">
           {around.map(({ label, post: other }) => other && (
-            <Link key={label} href={`/devlog/${other.slug}`}><small>{label}</small><strong>{other.title}</strong></Link>
+            <Link key={label} href={`/devlog/${other.slug}`}><small>{label}</small><strong lang={other.lang}>{other.title}</strong></Link>
           ))}
         </nav>
         <p>

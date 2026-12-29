@@ -25,7 +25,7 @@ export default function GamePage({ params }: { params: Promise<{ slug: string }>
         slug={slug}
         unavailable={
           <div className="page">
-            <h1>BETDOWN: QUICKDRAW</h1>
+            <h1 className="page-title">BETDOWN: QUICKDRAW</h1>
             <p className="page-lead">지금은 이 게임을 플레이할 수 없습니다.</p>
             <Link href="/ko/main">CHICKEN WIND 홈</Link>
           </div>

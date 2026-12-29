@@ -14,15 +14,9 @@ export default function middleware(request: NextRequest) {
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
-  else if (url === "/en") {
+  else if (routing.locales.some((locale) => url === `/${locale}`)) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/en/main";
-    redirectUrl.search = "";
-    return NextResponse.redirect(redirectUrl);
-  }
-  else if (url === "/ko") {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/ko/main";
+    redirectUrl.pathname = `${url}/main`;
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
